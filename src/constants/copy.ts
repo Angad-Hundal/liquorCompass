@@ -29,7 +29,7 @@ export const COPY = {
     noFix: 'Can’t find ye on the map. Step outside or check Location settings.',
     waitingForFix: 'Waiting for a GPS fix…',
     positionReady: 'Yer position is charted.',
-    compassPlaceholder: 'The live compass and nearby store search arrive in later stages.',
+    compassPlaceholder: 'Nearest-store direction will appear here.',
     headingReady: 'ready',
     headingWaiting: 'waiting',
     debug: {

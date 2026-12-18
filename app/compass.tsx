@@ -9,12 +9,14 @@ import { ScreenTitle } from '@/components/ScreenTitle';
 import { COPY } from '@/constants/copy';
 import { useHeading } from '@/hooks/useHeading';
 import { useLocation } from '@/hooks/useLocation';
+import { useNearestStore } from '@/hooks/useNearestStore';
 import { FONT_FAMILY, FONT_SIZES } from '@/theme/fonts';
 import { useTheme } from '@/theme/useTheme';
 
 export default function CompassScreen() {
   const location = useLocation();
   const heading = useHeading();
+  const nearest = useNearestStore(location.coords);
   const [permissionSkipped, setPermissionSkipped] = useState(false);
   const [requesting, setRequesting] = useState(false);
   const { colors } = useTheme();
@@ -100,6 +102,18 @@ export default function CompassScreen() {
       </View>
       <BodyText style={styles.center}>{COPY.location.compassPlaceholder}</BodyText>
       <CompassRose size={260} />
+      {nearest.fetchState === 'searching' ? <BodyText style={styles.center}>Searching {nearest.searchRadius ? `${Math.round(nearest.searchRadius / 1_000)} km` : 'nearby'} around ye…</BodyText> : null}
+      {nearest.target ? (
+        <View style={styles.storeCard}>
+          <ScreenTitle size="h2">{nearest.target.store.name}</ScreenTitle>
+          <BodyText style={styles.center}>{(nearest.target.distance / 1_000).toFixed(nearest.target.distance < 10_000 ? 1 : 0)} km · {nearest.target.status.label}</BodyText>
+          {nearest.isStale ? <BodyText style={styles.center}>Showing last known store{nearest.isOffline ? ' · offline' : ''}</BodyText> : null}
+        </View>
+      ) : null}
+      {nearest.fetchState === 'error' ? <BodyText style={[styles.center, { color: colors.red }]}>{nearest.error?.message ?? 'Could not search for nearby stores.'}</BodyText> : null}
+      {nearest.fetchState === 'ok' && !nearest.target ? <BodyText style={styles.center}>No eligible stores found within {Math.round((nearest.searchRadius ?? 75_000) / 1_000)} km.</BodyText> : null}
+      {nearest.fetchState === 'error' ? <InkButton title="Try store search again" variant="secondary" onPress={nearest.refresh} /> : null}
+      {nearest.target && nearest.fetchState === 'ok' ? <InkButton title="Refresh nearby stores" variant="secondary" onPress={nearest.refresh} /> : null}
       <BodyText style={styles.center}>
         {location.hasFix && location.coords
           ? COPY.location.positionReady
@@ -132,4 +146,5 @@ const styles = StyleSheet.create({
   gear: { position: 'absolute', right: 0, fontSize: 28, minWidth: 48, minHeight: 48, textAlign: 'center', textAlignVertical: 'center' },
   center: { textAlign: 'center' },
   credit: { fontFamily: FONT_FAMILY.body, fontSize: FONT_SIZES.caption, textAlign: 'center' },
+  storeCard: { width: '100%', alignItems: 'center', gap: 4 },
 });
