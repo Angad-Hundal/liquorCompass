@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "liquorCompass",
+    "slug": "liquor-compass",
+    "scheme": "liquorcompass",
+    "version": "1.0.0",
+    "icon": "./src/assets/icon.png",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": { "image": "./src/assets/splash.png", "backgroundColor": "#E3C98C", "resizeMode": "contain" },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      ["expo-location", { "locationWhenInUsePermission": "liquorCompass uses your location, only while the app is open, to point to the nearest store." }]
+    ],
+    "experiments": { "typedRoutes": true },
+    "ios": { "bundleIdentifier": "com.liquorcompass.app", "supportsTablet": false },
+    "android": {
+      "package": "com.liquorcompass.app",
+      "adaptiveIcon": { "foregroundImage": "./src/assets/adaptive-icon.png", "backgroundColor": "#E3C98C" },
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"]
+    }
+  }
+}
