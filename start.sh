@@ -21,6 +21,12 @@ is_project_expo_process() {
      "$command" == *"$PROJECT_ROOT/node_modules/.bin/expo"* ]]
 }
 
+port_processes() {
+  if command -v lsof >/dev/null 2>&1; then
+    lsof -nP -iTCP:"$EXPO_PORT" -sTCP:LISTEN -t 2>/dev/null | sort -u || true
+  fi
+}
+
 if [[ -f "$PID_FILE" ]]; then
   EXISTING_PID="$(cat "$PID_FILE")"
   if [[ "$EXISTING_PID" =~ ^[0-9]+$ ]] && kill -0 "$EXISTING_PID" 2>/dev/null && is_project_expo_process "$EXISTING_PID"; then
@@ -29,6 +35,20 @@ if [[ -f "$PID_FILE" ]]; then
     exit 0
   fi
   rm -f "$PID_FILE"
+fi
+
+PORT_PIDS="$(port_processes)"
+if [[ -n "$PORT_PIDS" ]]; then
+  while IFS= read -r PORT_PID; do
+    [[ -n "$PORT_PID" ]] || continue
+    if is_project_expo_process "$PORT_PID"; then
+      printf 'liquorCompass is already running on port %s (PID %s).\n' "$EXPO_PORT" "$PORT_PID"
+      printf 'Use its existing terminal, or run EXPO_PORT=8082 ./start.sh to start another instance.\n'
+      exit 0
+    fi
+  done <<< "$PORT_PIDS"
+  printf 'Port %s is already in use. Start on another port with EXPO_PORT=8082 ./start.sh.\n' "$EXPO_PORT" >&2
+  exit 1
 fi
 
 SERVER_PID=""
