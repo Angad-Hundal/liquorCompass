@@ -17,6 +17,7 @@ import { DEBUG_LANDMARK, DEBUG_REFRESH_INTERVAL_MS, NEEDLE_TIMING_MS } from '@/c
 import { COPY } from '@/constants/copy';
 import { useHeading } from '@/hooks/useHeading';
 import { useLocation } from '@/hooks/useLocation';
+import { useNearestStore } from '@/hooks/useNearestStore';
 import { nextUnwrapped } from '@/utils/angles';
 import { haversineDistance, initialBearing } from '@/utils/geo';
 import { useTheme } from '@/theme/useTheme';
@@ -34,6 +35,7 @@ function formatDegrees(value: number | null) {
 function DebugCompassScreen() {
   const location = useLocation();
   const heading = useHeading();
+  const nearest = useNearestStore(location.coords);
   const { colors } = useTheme();
   const [readout, setReadout] = useState<SensorReadout>({ raw: null, smoothed: null, accuracy: null });
   const targetBearing = useSharedValue(0);
@@ -97,6 +99,20 @@ function DebugCompassScreen() {
         </Animated.View>
         <View style={[styles.hub, { backgroundColor: colors.gold, borderColor: colors.ink }]} />
       </View>
+
+      <ScrollCard style={styles.readoutCard}>
+        <ScreenTitle size="h2">Nearest store search</ScreenTitle>
+        <BodyText>Fetch state: {nearest.fetchState}</BodyText>
+        <BodyText>Search radius: {nearest.searchRadius ? `${nearest.searchRadius / 1_000} km` : '—'}</BodyText>
+        <BodyText>Cache: {nearest.isStale ? 'stale' : nearest.target ? 'fresh' : 'none'}</BodyText>
+        <BodyText>Network: {nearest.isOffline ? 'offline' : 'online'}</BodyText>
+        <BodyText>Target: {nearest.target?.store.name ?? 'none'}</BodyText>
+        <BodyText>Distance: {nearest.target ? `${Math.round(nearest.target.distance)} m` : '—'}</BodyText>
+        <BodyText>Bearing: {nearest.target ? `${nearest.target.bearing.toFixed(1)}°` : '—'}</BodyText>
+        <BodyText>Status: {nearest.target?.status.label ?? '—'}</BodyText>
+        {nearest.error ? <BodyText style={{ color: colors.red }}>Error: {nearest.error.code} · {nearest.error.message}</BodyText> : null}
+        <InkButton title="Refresh store search" variant="secondary" onPress={nearest.refresh} />
+      </ScrollCard>
 
       <ScrollCard style={styles.readoutCard}>
         <ScreenTitle size="h2">{COPY.location.debug.liveReadings}</ScreenTitle>
