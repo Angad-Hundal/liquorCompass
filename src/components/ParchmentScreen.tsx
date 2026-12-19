@@ -25,9 +25,13 @@ export function ParchmentScreen({ children, scroll = false, contentStyle }: Prop
           <Rect width="100%" height="100%" fill="url(#paper)" />
         </Svg>
       </View>
-      <View style={[styles.frame, { borderColor: colors.inkMuted }]}>
+      <View style={[styles.frame, { borderColor: colors.ink }]}>
+        <View pointerEvents="none" style={[styles.innerFrame, { borderColor: colors.inkMuted }]} />
         {scroll ? (
-          <ScrollView contentContainerStyle={styles.scrollContent}>
+          <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            keyboardShouldPersistTaps="handled"
+          >
             {content}
           </ScrollView>
         ) : (
@@ -40,7 +44,13 @@ export function ParchmentScreen({ children, scroll = false, contentStyle }: Prop
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  frame: { flex: 1, margin: 8, borderWidth: 1, borderRadius: 12, overflow: 'hidden' },
-  content: { flex: 1, paddingHorizontal: 18, paddingVertical: 16, gap: 16 },
+  frame: { flex: 1, margin: 8, borderWidth: 2, borderRadius: 6, overflow: 'hidden' },
+  innerFrame: {
+    ...StyleSheet.absoluteFill,
+    margin: 3,
+    borderWidth: 1,
+    borderRadius: 4,
+  },
+  content: { flex: 1, paddingHorizontal: 18, paddingVertical: 16, gap: 12 },
   scrollContent: { flexGrow: 1 },
 });

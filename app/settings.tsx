@@ -1,57 +1,260 @@
-import { Pressable, StyleSheet, Switch, View } from 'react-native';
-import { Link } from 'expo-router';
+import { useState } from 'react';
+import {
+  Linking,
+  Pressable,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+} from 'react-native';
+import { useRouter } from 'expo-router';
 import { BodyText } from '@/components/BodyText';
 import { ParchmentScreen } from '@/components/ParchmentScreen';
-import { ScrollCard } from '@/components/ScrollCard';
+import { PlacesAttribution } from '@/components/PlacesAttribution';
 import { ScreenTitle } from '@/components/ScreenTitle';
-import { useSettingsStore, type ThemePreference, type Units } from '@/store/settings';
+import { ScrollCard } from '@/components/ScrollCard';
+import { SettingsRow } from '@/components/SettingsRow';
+import { APP_VERSION, PRIVACY_POLICY_URL } from '@/constants/config';
+import { COPY } from '@/constants/copy';
+import {
+  useSettingsStore,
+  type ThemePreference,
+  type Units,
+} from '@/store/settings';
+import { FONT_FAMILY } from '@/theme/fonts';
 import { useTheme } from '@/theme/useTheme';
 
-function ChoiceRow<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: readonly T[]; onChange: (value: T) => void }) {
-  const { colors } = useTheme();
-  return <View style={styles.row}>
-    <BodyText style={styles.rowTitle}>{label}</BodyText>
-    <View style={styles.choices}>{options.map((option) => <Pressable key={option} onPress={() => onChange(option)} accessibilityRole="button" accessibilityState={{ selected: option === value }} style={[styles.choice, { borderColor: colors.ink, backgroundColor: option === value ? colors.ink : 'transparent' }]}>
-      <BodyText style={{ fontSize: 15, color: option === value ? colors.panel : colors.ink }}>{option}</BodyText>
-    </Pressable>)}</View>
-  </View>;
+interface SegmentOption<T extends string> {
+  value: T;
+  label: string;
 }
 
-function ToggleRow({ label, value, onValueChange }: { label: string; value: boolean; onValueChange: (value: boolean) => void }) {
+function SegmentedControl<T extends string>({
+  value,
+  options,
+  onChange,
+}: {
+  value: T;
+  options: readonly SegmentOption<T>[];
+  onChange: (value: T) => void;
+}) {
   const { colors } = useTheme();
-  return <View style={styles.row}>
-    <BodyText style={styles.rowTitle}>{label}</BodyText>
-    <Switch value={value} onValueChange={onValueChange} trackColor={{ false: colors.inkMuted, true: colors.teal }} thumbColor={colors.panel} accessibilityLabel={label} />
-  </View>;
+  return (
+    <View style={[styles.segmented, { borderColor: colors.ink }]}>
+      {options.map((option, index) => {
+        const selected = option.value === value;
+        return (
+          <Pressable
+            key={option.value}
+            accessibilityRole="button"
+            accessibilityState={{ selected }}
+            onPress={() => onChange(option.value)}
+            style={[
+              styles.segment,
+              index > 0 && { borderLeftWidth: 1.5, borderLeftColor: colors.ink },
+              { backgroundColor: selected ? colors.ink : 'transparent' },
+            ]}
+          >
+            <Text
+              maxFontSizeMultiplier={1.3}
+              style={[
+                styles.segmentText,
+                { color: selected ? colors.panel : colors.ink },
+              ]}
+            >
+              {option.label}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
 }
+
+const UNIT_OPTIONS: readonly SegmentOption<Units>[] = [
+  { value: 'metric', label: COPY.settingsScreen.metric },
+  { value: 'imperial', label: COPY.settingsScreen.imperial },
+];
+
+const THEME_OPTIONS: readonly SegmentOption<ThemePreference>[] = [
+  { value: 'system', label: COPY.settingsScreen.themeSystem },
+  { value: 'light', label: COPY.settingsScreen.themeLight },
+  { value: 'dark', label: COPY.settingsScreen.themeDark },
+];
 
 export default function SettingsScreen() {
+  const router = useRouter();
   const { colors } = useTheme();
   const settings = useSettingsStore();
-  return <ParchmentScreen scroll contentStyle={styles.page}>
-    <Link href="/compass" style={[styles.back, { color: colors.ink }]}>← Back to compass</Link>
-    <ScreenTitle>Captain&apos;s Quarters</ScreenTitle>
-    <ScrollCard>
-      <ChoiceRow label="Distance units" value={settings.units} options={['metric', 'imperial'] as const} onChange={(value: Units) => settings.setUnits(value)} />
-      <ToggleRow label="Include closed stores" value={settings.includeClosed} onValueChange={settings.setIncludeClosed} />
-      <ToggleRow label="Sound" value={settings.sound} onValueChange={settings.setSound} />
-      <ToggleRow label="Haptics" value={settings.haptics} onValueChange={settings.setHaptics} />
-      <ChoiceRow label="Theme" value={settings.theme} options={['system', 'light', 'dark'] as const} onChange={(value: ThemePreference) => settings.setTheme(value)} />
-    </ScrollCard>
-    <BodyText>Responsible drinking</BodyText>
-    <BodyText>Please drink responsibly. Never drink and drive.</BodyText>
-    <BodyText>Data and accuracy</BodyText>
-    <BodyText>Locations and hours come from Google Maps and may be out of date.</BodyText>
-    <BodyText style={{ color: colors.inkMuted }}>Google Maps</BodyText>
-    <BodyText style={{ color: colors.inkMuted }}>Version 1.0.0</BodyText>
-  </ParchmentScreen>;
+  const [expanded, setExpanded] = useState<'responsible' | 'licenses' | null>(null);
+
+  const toggleExpanded = (key: 'responsible' | 'licenses') => {
+    setExpanded((prev) => (prev === key ? null : key));
+  };
+
+  return (
+    <ParchmentScreen scroll contentStyle={styles.page}>
+      <View style={styles.header}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={COPY.accessibility.backToCompass}
+          onPress={() => router.back()}
+          style={({ pressed }) => [styles.backButton, { opacity: pressed ? 0.6 : 1 }]}
+        >
+          <Text style={[styles.backIcon, { color: colors.ink }]} aria-hidden>
+            ←
+          </Text>
+        </Pressable>
+        <ScreenTitle>{COPY.settings}</ScreenTitle>
+        <View style={styles.headerSpacer} />
+      </View>
+
+      <ScrollCard style={styles.card}>
+        <SettingsRow
+          label={COPY.settingsScreen.units}
+          right={
+            <SegmentedControl
+              value={settings.units}
+              options={UNIT_OPTIONS}
+              onChange={settings.setUnits}
+            />
+          }
+        />
+        <SettingsRow
+          label={COPY.settingsScreen.includeClosed}
+          right={
+            <Switch
+              value={settings.includeClosed}
+              onValueChange={settings.setIncludeClosed}
+              trackColor={{ false: colors.inkMuted, true: colors.teal }}
+              thumbColor={colors.panel}
+              accessibilityLabel={COPY.settingsScreen.includeClosed}
+            />
+          }
+        />
+        <SettingsRow
+          label={COPY.settingsScreen.sound}
+          right={
+            <Switch
+              value={settings.sound}
+              onValueChange={settings.setSound}
+              trackColor={{ false: colors.inkMuted, true: colors.teal }}
+              thumbColor={colors.panel}
+              accessibilityLabel={COPY.settingsScreen.sound}
+            />
+          }
+        />
+        <SettingsRow
+          label={COPY.settingsScreen.haptics}
+          right={
+            <Switch
+              value={settings.haptics}
+              onValueChange={settings.setHaptics}
+              trackColor={{ false: colors.inkMuted, true: colors.teal }}
+              thumbColor={colors.panel}
+              accessibilityLabel={COPY.settingsScreen.haptics}
+            />
+          }
+        />
+        <SettingsRow
+          label={COPY.settingsScreen.theme}
+          right={
+            <SegmentedControl
+              value={settings.theme}
+              options={THEME_OPTIONS}
+              onChange={settings.setTheme}
+            />
+          }
+        />
+      </ScrollCard>
+
+      <ScrollCard style={styles.card}>
+        <SettingsRow
+          label={COPY.settingsScreen.responsibleDrinking}
+          subtitle={expanded === 'responsible' ? COPY.responsibleUse : undefined}
+          right={<BodyText style={{ color: colors.inkMuted }}>{expanded === 'responsible' ? '−' : '+'}</BodyText>}
+          onPress={() => toggleExpanded('responsible')}
+        />
+        <SettingsRow
+          label={COPY.settingsScreen.dataAndAccuracy}
+          subtitle={COPY.dataAccuracyBody}
+        />
+        <SettingsRow
+          label={COPY.settingsScreen.privacyPolicy}
+          subtitle={
+            PRIVACY_POLICY_URL
+              ? PRIVACY_POLICY_URL
+              : COPY.settingsScreen.privacyComingSoon
+          }
+          onPress={
+            PRIVACY_POLICY_URL
+              ? () => void Linking.openURL(PRIVACY_POLICY_URL)
+              : undefined
+          }
+        />
+        <SettingsRow
+          label={COPY.settingsScreen.placesAttribution}
+          subtitle={COPY.settingsScreen.placesAttributionBody}
+          right={<PlacesAttribution />}
+        />
+        <SettingsRow
+          label={COPY.settingsScreen.licenses}
+          subtitle={expanded === 'licenses' ? COPY.settingsScreen.licensesBody : undefined}
+          right={<BodyText style={{ color: colors.inkMuted }}>{expanded === 'licenses' ? '−' : '+'}</BodyText>}
+          onPress={() => toggleExpanded('licenses')}
+        />
+        <SettingsRow
+          label={COPY.settingsScreen.version}
+          right={<BodyText style={{ color: colors.inkMuted }}>{APP_VERSION}</BodyText>}
+        />
+      </ScrollCard>
+    </ParchmentScreen>
+  );
 }
 
 const styles = StyleSheet.create({
-  page: { gap: 18 },
-  back: { minHeight: 48, textAlignVertical: 'center', fontSize: 17 },
-  row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  rowTitle: { flex: 1, fontSize: 16 },
-  choices: { flexDirection: 'row', gap: 4 },
-  choice: { borderWidth: 1, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 6 },
+  page: {
+    gap: 16,
+    paddingBottom: 24,
+  },
+  header: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  backButton: {
+    width: 48,
+    height: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  backIcon: {
+    fontSize: 28,
+    lineHeight: 32,
+  },
+  headerSpacer: {
+    width: 48,
+  },
+  card: {
+    paddingVertical: 4,
+    paddingHorizontal: 14,
+    gap: 0,
+  },
+  segmented: {
+    flexDirection: 'row',
+    borderWidth: 2,
+    borderRadius: 6,
+    overflow: 'hidden',
+  },
+  segment: {
+    minHeight: 36,
+    paddingHorizontal: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  segmentText: {
+    fontFamily: FONT_FAMILY.body,
+    fontSize: 14,
+  },
 });
