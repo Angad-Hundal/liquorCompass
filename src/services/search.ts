@@ -37,7 +37,7 @@ export async function searchStores(
         progress(radius, ++requestCount);
         try { result = await fetchNearby(center, searchRadius, signal); break; }
         catch (error) {
-          const transient = error instanceof PlacesError && ['NETWORK', 'TIMEOUT', 'RATE_LIMITED'].includes(error.failure.code);
+          const transient = error instanceof PlacesError && error.failure.code === 'NETWORK';
           if (!transient || attempt > 0 || signal.aborted || requestCount >= SEARCH_REQUEST_BUDGET) throw error;
           await new Promise((resolve) => setTimeout(resolve, 1_000));
           if (signal.aborted) throw new PlacesError({ code: 'ABORTED', message: 'Search cancelled.' });
