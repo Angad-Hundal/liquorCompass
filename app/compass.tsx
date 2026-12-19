@@ -24,6 +24,7 @@ import { CompassDial } from '@/components/CompassDial';
 import { CompassRose } from '@/components/CompassRose';
 import { DirectionHint } from '@/components/DirectionHint';
 import { DistanceReadout } from '@/components/DistanceReadout';
+import { DrivingOverlay } from '@/components/DrivingOverlay';
 import { FooterCredit } from '@/components/FooterCredit';
 import { InkButton } from '@/components/InkButton';
 import { Needle, type NeedleMode } from '@/components/Needle';
@@ -51,6 +52,7 @@ import { useLocation } from '@/hooks/useLocation';
 import { useNearestStore } from '@/hooks/useNearestStore';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { useShake } from '@/hooks/useShake';
+import { useSpeedGate } from '@/hooks/useSpeedGate';
 import { useSettingsStore } from '@/store/settings';
 import { FONT_FAMILY, FONT_SIZES } from '@/theme/fonts';
 import { useTheme } from '@/theme/useTheme';
@@ -97,6 +99,7 @@ export default function CompassScreen() {
   const heading = useHeading();
   const nearest = useNearestStore(location.coords);
   const feedback = useFeedback();
+  const speedGate = useSpeedGate(location.speed);
 
   const [permissionSkipped, setPermissionSkipped] = useState(false);
   const [requesting, setRequesting] = useState(false);
@@ -118,6 +121,7 @@ export default function CompassScreen() {
   const targetBearingRef = useRef<number | null>(null);
   const hasHeadingRef = useRef(false);
   const isArrivedRef = useRef(false);
+  const isDrivingPausedRef = useRef(false);
   const alignedRef = useRef(false);
   const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -139,11 +143,12 @@ export default function CompassScreen() {
     }, []),
   );
 
-  // Shake to re-scan (rate-limited, active only when location is granted and available).
+  // Shake to re-scan (rate-limited, active only when location is granted and not driving).
   const canShakeRefresh =
     location.permission === 'granted' &&
     location.servicesEnabled !== false &&
     !permissionSkipped &&
+    !speedGate.isPaused &&
     location.hasFix;
   useShake(nearest.refresh, canShakeRefresh);
 
@@ -171,7 +176,8 @@ export default function CompassScreen() {
     targetBearingRef.current = target ? target.bearing : null;
     hasHeadingRef.current = heading.hasHeading;
     isArrivedRef.current = isArrived;
-  }, [heading.hasHeading, isArrived, target]);
+    isDrivingPausedRef.current = speedGate.isPaused;
+  }, [heading.hasHeading, isArrived, speedGate.isPaused, target]);
 
   // Animate needle bearing with unwrapped angles; spring on target switch / first lock.
   useEffect(() => {
@@ -225,7 +231,8 @@ export default function CompassScreen() {
         bearing === null ||
         smoothed === null ||
         !hasHeadingRef.current ||
-        isArrivedRef.current
+        isArrivedRef.current ||
+        isDrivingPausedRef.current
       ) {
         alignedRef.current = false;
         return;
@@ -283,9 +290,11 @@ export default function CompassScreen() {
 
   // Screen reader announcements + arrival celebration (confetti, fanfare, haptic).
   useEffect(() => {
-    if (!target) {
-      lastAnnouncedTargetIdRef.current = null;
-      lastAnnouncedArrivedRef.current = false;
+    if (!target || speedGate.isPaused) {
+      if (!target) {
+        lastAnnouncedTargetIdRef.current = null;
+        lastAnnouncedArrivedRef.current = false;
+      }
       return;
     }
     if (isArrived && !lastAnnouncedArrivedRef.current) {
@@ -312,7 +321,7 @@ export default function CompassScreen() {
         );
       }
     }
-  }, [feedback, isArrived, softArrival, target, units]);
+  }, [feedback, isArrived, softArrival, speedGate.isPaused, target, units]);
 
   const allowLocation = async () => {
     setRequesting(true);
@@ -404,6 +413,11 @@ export default function CompassScreen() {
         </View>
       </ParchmentScreen>
     );
+  }
+
+  // State 3: Driving gate active with no passenger override (section 8.4 & 9.6)
+  if (speedGate.isPaused) {
+    return <DrivingOverlay onPassengerPress={speedGate.overrideAsPassenger} />;
   }
 
   // States 4–10 (first match wins, section 8.4)

@@ -168,4 +168,10 @@ export const COPY = {
     treasureIllustration: 'Decorative pirate treasure map illustration',
     calibrationFigureEight: 'Figure-8 calibration motion guide',
   },
+  driving: {
+    title: 'Pull over, matey',
+    body: "Treasure hunting and driving don't mix. The compass is paused while ye be moving fast.",
+    passengerButton: "I'm a passenger",
+    passengerNote: 'Pauses the driving warning for 10 minutes.',
+  },
 } as const;
