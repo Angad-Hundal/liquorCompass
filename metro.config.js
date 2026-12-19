@@ -11,7 +11,7 @@ config.server.enhanceMiddleware = (middleware, server) => {
   const nextMiddleware = metroMiddleware(middleware, server);
   return (req, res, next) => {
     const path = req.url?.split('?')[0] ?? '';
-    if (path !== '/places/nearby') return nextMiddleware(req, res, next);
+    if (path !== '/places/nearby' && path !== '/places/hours') return nextMiddleware(req, res, next);
 
     const headers = { ...req.headers, host: `127.0.0.1:${placesPort}` };
     delete headers['accept-encoding'];

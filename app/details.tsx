@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Pressable,
   Share,
@@ -19,6 +19,7 @@ import { TreasureIllustration } from '@/components/TreasureIllustration';
 import { COPY } from '@/constants/copy';
 import { openDirections } from '@/services/maps';
 import { getOpenStatus } from '@/services/openingHours';
+import { fetchOpeningHours, PlacesError } from '@/services/places';
 import { useSessionStore } from '@/store/session';
 import { useSettingsStore } from '@/store/settings';
 import { FONT_FAMILY, FONT_SIZES } from '@/theme/fonts';
@@ -34,6 +35,9 @@ export default function DetailsScreen() {
   const stores = useSessionStore((state) => state.stores);
   const currentTargetId = useSessionStore((state) => state.currentTargetId);
   const lastFetchCenter = useSessionStore((state) => state.lastFetchCenter);
+  const updateStoreHours = useSessionStore((state) => state.updateStoreHours);
+  const [checkingHours, setCheckingHours] = useState(false);
+  const [hoursError, setHoursError] = useState<string | null>(null);
 
   const store = useMemo(
     () => stores.find((item) => item.id === currentTargetId) ?? null,
@@ -69,6 +73,31 @@ export default function DetailsScreen() {
     void Share.share({ message });
   };
 
+  const handleCheckHours = async () => {
+    setCheckingHours(true);
+    setHoursError(null);
+    try {
+      const hours = await fetchOpeningHours(store.id);
+      if (hours) {
+        updateStoreHours(store.id, hours);
+      } else {
+        setHoursError(COPY.hoursUnavailable);
+      }
+    } catch (error) {
+      if (error instanceof PlacesError) {
+        setHoursError(
+          error.failure.code === 'FREE_TIER_EXHAUSTED' && error.failure.resetAt
+            ? COPY.states.usageLimit(new Date(error.failure.resetAt).toLocaleDateString())
+            : error.failure.message,
+        );
+      } else {
+        setHoursError(COPY.hoursFetchError);
+      }
+    } finally {
+      setCheckingHours(false);
+    }
+  };
+
   return (
     <ParchmentScreen scroll contentStyle={styles.page}>
       <View style={styles.header}>
@@ -99,6 +128,21 @@ export default function DetailsScreen() {
           </BodyText>
         ) : null}
         <Badge kind={status.kind} label={status.label} style={styles.badge} />
+        {status.kind === 'unknown' ? (
+          <View style={styles.hoursAction}>
+            <InkButton
+              title={COPY.checkHours}
+              variant="secondary"
+              loading={checkingHours}
+              onPress={() => void handleCheckHours()}
+            />
+          </View>
+        ) : null}
+        {hoursError ? (
+          <Text maxFontSizeMultiplier={1.4} style={[styles.disclaimer, { color: colors.red }]}>
+            {hoursError}
+          </Text>
+        ) : null}
         <Text maxFontSizeMultiplier={1.4} style={[styles.disclaimer, { color: colors.inkMuted }]}>
           {COPY.hoursDisclaimer}
         </Text>
@@ -152,6 +196,10 @@ const styles = StyleSheet.create({
   badge: {
     alignSelf: 'center',
     marginTop: 4,
+  },
+  hoursAction: {
+    width: '100%',
+    marginTop: 6,
   },
   disclaimer: {
     fontFamily: FONT_FAMILY.body,

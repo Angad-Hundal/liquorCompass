@@ -40,9 +40,12 @@ function developmentPlacesUrl() {
   const secure = hostname.endsWith('.exp.direct') || hostname.endsWith('.exp.host') || hostname.endsWith('.on.expo.app');
   return `${secure ? 'https' : 'http'}://${hostUri}`;
 }
-export async function fetchNearby(point: LatLng, radius: number, signal: AbortSignal): Promise<{ stores: Store[]; count: number }> {
+function placesServiceBaseUrl() {
   const developmentUrl = __DEV__ ? developmentPlacesUrl() : 'http://127.0.0.1:3001';
-  const base = (process.env.EXPO_PUBLIC_PLACES_SERVICE_URL || developmentUrl).replace(/\/$/, '');
+  return (process.env.EXPO_PUBLIC_PLACES_SERVICE_URL || developmentUrl).replace(/\/$/, '');
+}
+export async function fetchNearby(point: LatLng, radius: number, signal: AbortSignal): Promise<{ stores: Store[]; count: number }> {
+  const base = placesServiceBaseUrl();
   const controller = new AbortController();
   const abort = () => controller.abort();
   if (signal.aborted) abort();
@@ -67,5 +70,38 @@ export async function fetchNearby(point: LatLng, radius: number, signal: AbortSi
   } finally {
     clearTimeout(timer);
     signal.removeEventListener('abort', abort);
+  }
+}
+export async function fetchOpeningHours(placeId: string, signal?: AbortSignal): Promise<Store['openingHours'] | undefined> {
+  const base = placesServiceBaseUrl();
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (signal?.aborted) abort();
+  signal?.addEventListener('abort', abort, { once: true });
+  const timer = setTimeout(abort, PLACES_TIMEOUT_MS);
+  try {
+    const response = await fetch(base + '/places/hours', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ placeId }), signal: controller.signal,
+    });
+    const data = await response.json() as {
+      currentOpeningHours?: { openNow?: boolean; nextOpenTime?: string; nextCloseTime?: string } | null;
+      error?: { code?: PlacesErrorCode; message?: string; resetAt?: string };
+    };
+    if (!response.ok) {
+      const code = data.error?.code && codes.includes(data.error.code) ? data.error.code : 'BAD_RESPONSE';
+      throw new PlacesError({ code, message: data.error?.message || 'Could not check opening hours.', resetAt: data.error?.resetAt });
+    }
+    if (!data.currentOpeningHours) return undefined;
+    return { ...data.currentOpeningHours, observedAt: Date.now() };
+  } catch (error) {
+    if (error instanceof PlacesError) throw error;
+    throw new PlacesError({
+      code: signal?.aborted ? 'ABORTED' : controller.signal.aborted ? 'TIMEOUT' : 'NETWORK',
+      message: signal?.aborted ? 'Hours check cancelled.' : 'Could not reach the Places service.',
+    });
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', abort);
   }
 }

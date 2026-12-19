@@ -62,10 +62,7 @@ export function useNearestStore(coords: LatLng | null) {
     coordsRef.current = coords; searchRef.current = search;
   }, [coords, search]);
   useEffect(() => {
-    if (closedRef.current !== includeClosed) {
-      closedRef.current = includeClosed;
-      if (coordsRef.current && active.current) void searchRef.current?.(coordsRef.current);
-    }
+    closedRef.current = includeClosed;
   }, [includeClosed]);
 
   useFocusEffect(useCallback(() => {
