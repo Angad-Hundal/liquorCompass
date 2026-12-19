@@ -13,7 +13,7 @@ export const COPY = {
   location: {
     checking: 'Checking yer location settings…',
     permissionTitle: 'Chart yer position',
-    permissionBody: 'liquorCompass uses yer location, only while the app is open, to point to the nearest store. We don’t save it. Store searches go to OpenStreetMap’s public servers.',
+    permissionBody: 'liquorCompass uses yer location, only while the app is open, to point to the nearest store. Store searches send coordinates to our request service and Google Places.',
     allow: 'Allow location',
     notNow: 'Not now',
     deniedTitle: 'Without yer location, the map be blank',

@@ -7,10 +7,10 @@ import { InkButton } from '@/components/InkButton';
 import { ParchmentScreen } from '@/components/ParchmentScreen';
 import { ScreenTitle } from '@/components/ScreenTitle';
 import { COPY } from '@/constants/copy';
+import { PlacesAttribution } from '@/components/PlacesAttribution';
 import { useHeading } from '@/hooks/useHeading';
 import { useLocation } from '@/hooks/useLocation';
 import { useNearestStore } from '@/hooks/useNearestStore';
-import { FONT_FAMILY, FONT_SIZES } from '@/theme/fonts';
 import { useTheme } from '@/theme/useTheme';
 
 export default function CompassScreen() {
@@ -107,12 +107,14 @@ export default function CompassScreen() {
         <View style={styles.storeCard}>
           <ScreenTitle size="h2">{nearest.target.store.name}</ScreenTitle>
           <BodyText style={styles.center}>{(nearest.target.distance / 1_000).toFixed(nearest.target.distance < 10_000 ? 1 : 0)} km · {nearest.target.status.label}</BodyText>
-          {nearest.isStale ? <BodyText style={styles.center}>Showing last known store{nearest.isOffline ? ' · offline' : ''}</BodyText> : null}
+          {nearest.isStale ? <BodyText style={styles.center}>Search results may be partial or updating.</BodyText> : null}
+          <PlacesAttribution providers={nearest.target.store.attributions} />
         </View>
       ) : null}
-      {nearest.fetchState === 'error' ? <BodyText style={[styles.center, { color: colors.red }]}>{nearest.error?.message ?? 'Could not search for nearby stores.'}</BodyText> : null}
-      {nearest.fetchState === 'ok' && !nearest.target ? <BodyText style={styles.center}>No eligible stores found within {Math.round((nearest.searchRadius ?? 75_000) / 1_000)} km.</BodyText> : null}
-      {nearest.fetchState === 'error' ? <InkButton title="Try store search again" variant="secondary" onPress={nearest.refresh} /> : null}
+      {nearest.fetchState === 'limited' ? <BodyText style={styles.center}>The search was incomplete. Try again.</BodyText> : null}
+      {nearest.fetchState === 'error' ? <BodyText style={[styles.center, { color: colors.red }]}>{nearest.error?.code === 'FREE_TIER_EXHAUSTED' && nearest.error.resetAt ? 'Monthly free search allowance reached. Try again after ' + new Date(nearest.error.resetAt).toLocaleDateString() + '.' : nearest.error?.message ?? 'Could not search for nearby stores.'}</BodyText> : null}
+      {nearest.fetchState === 'ok' && !nearest.target ? <BodyText style={styles.center}>No eligible stores found within {Math.round((nearest.searchRadius ?? 50_000) / 1_000)} km.</BodyText> : null}
+      {nearest.fetchState === 'error' || nearest.fetchState === 'limited' ? <InkButton title="Check store search again" variant="secondary" onPress={nearest.refresh} /> : null}
       {nearest.target && nearest.fetchState === 'ok' ? <InkButton title="Refresh nearby stores" variant="secondary" onPress={nearest.refresh} /> : null}
       <BodyText style={styles.center}>
         {location.hasFix && location.coords
@@ -132,7 +134,7 @@ export default function CompassScreen() {
         {__DEV__ ? <Link href="/debug" asChild><InkButton title="Open direction debug" variant="secondary" /></Link> : null}
         <Link href="/settings" asChild><InkButton title="Captain’s Quarters" variant="secondary" /></Link>
       </View>
-      <BodyText style={[styles.credit, { color: colors.inkMuted }]}>© OpenStreetMap contributors</BodyText>
+      <PlacesAttribution />
     </ParchmentScreen>
   );
 }
@@ -145,6 +147,5 @@ const styles = StyleSheet.create({
   header: { width: '100%', flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   gear: { position: 'absolute', right: 0, fontSize: 28, minWidth: 48, minHeight: 48, textAlign: 'center', textAlignVertical: 'center' },
   center: { textAlign: 'center' },
-  credit: { fontFamily: FONT_FAMILY.body, fontSize: FONT_SIZES.caption, textAlign: 'center' },
   storeCard: { width: '100%', alignItems: 'center', gap: 4 },
 });

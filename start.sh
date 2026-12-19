@@ -52,7 +52,11 @@ if [[ -n "$PORT_PIDS" ]]; then
 fi
 
 SERVER_PID=""
+PLACES_PID=""
 cleanup() {
+  if [[ -n "$PLACES_PID" ]] && kill -0 "$PLACES_PID" 2>/dev/null; then
+    kill -TERM "$PLACES_PID" 2>/dev/null || true
+  fi
   if [[ -n "$SERVER_PID" && -f "$PID_FILE" && "$(cat "$PID_FILE")" == "$SERVER_PID" ]]; then
     rm -f "$PID_FILE"
   fi
@@ -63,6 +67,15 @@ trap 'exit 143' TERM
 
 printf 'Starting liquorCompass with Expo Go on port %s.\n' "$EXPO_PORT"
 printf 'Keep this terminal open to see the QR code and Metro output. Press Ctrl+C or run ./stop.sh to stop.\n\n'
+
+cd "$PROJECT_ROOT"
+node --env-file="$PROJECT_ROOT/.env" server/places.mjs &
+PLACES_PID=$!
+sleep 0.3
+if ! kill -0 "$PLACES_PID" 2>/dev/null; then
+  printf 'The Places service could not start. Check the output above.\n' >&2
+  exit 1
+fi
 
 "$EXPO_CLI" start --lan --port "$EXPO_PORT" "$@" &
 SERVER_PID=$!

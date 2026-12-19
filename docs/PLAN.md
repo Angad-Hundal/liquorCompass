@@ -18,19 +18,22 @@ Self-contained document: product decisions, tech stack, architecture, algorithms
 **User story:** "I'm somewhere (home, a trip, a new city) and I want to know which way, and how far, the nearest liquor store is."
 
 ### 1.1 MVP (v1)
+
 1. Age gate (self-attested, stored locally).
 2. Location permission flow.
 3. Live compass: needle to the nearest eligible store, on a dial aligned to real north.
 4. Distance, store name, open/closed/unknown badge, fun hint line.
-5. Store details: mini treasure map, address, hours, open in Maps, share.
+5. Store details: decorative compass illustration, address, hours, open in Maps, share.
 6. Settings ("Captain's Quarters"): units, include closed, sound, haptics, theme, legal.
 7. All failure and edge states (9.6).
-8. Safety: driving pause, responsible-use text, accuracy disclaimer, OSM attribution.
+8. Safety: driving pause, responsible-use text, accuracy disclaimer, Google Maps attribution.
 
 ### 1.2 Not in v1
-Walking/driving ETA, other categories, favorites, AR view, widget, Watch app, shared meeting points, accounts, backend, push notifications, real map tiles, analytics.
+
+Walking/driving ETA, other categories, favorites, AR view, widget, Watch app, shared meeting points, accounts, push notifications, real map tiles, analytics.
 
 ### 1.3 Rules of the game
+
 | Rule | Decision |
 |---|---|
 | "Nearest" | Straight-line (great-circle) distance. Needle = direction, not a route |
@@ -38,8 +41,8 @@ Walking/driving ETA, other categories, favorites, AR view, widget, Watch app, sh
 | Unknown hours | "Maybe open": eligible, labeled "Hours unknown". Never treated as closed |
 | Target stability | Keep current target unless a new store is clearly closer (6.5) |
 | Arrival | Within 30 m show arrival state |
-| Search reach | Up to 75 km, then "desert" state |
-| Offline | Show last known store with stale banner |
+| Search reach | Up to 50 km per Nearby Search circle, then show the no-results state if the search completed |
+| Offline | Show an offline message and retry when connected |
 | Driving | Above about 15 km/h pause compass (passenger override 10 min) |
 | Tone | Playful pirate voice, never encouraging heavy drinking |
 
@@ -48,18 +51,21 @@ Walking/driving ETA, other categories, favorites, AR view, widget, Watch app, sh
 ## 2. Decisions, Constraints, Costs
 
 ### 2.1 Locked decisions
+
 - React Native + Expo (TypeScript), Expo Router, single codebase.
-- **No backend.** App queries public Overpass servers directly (no API key to protect).
+- **Proposed request service.** A small service calls Google Places (New) and returns the fields needed by the app. This adds hosting and usage monitoring to the original Expo-only architecture. Confirm this choice before implementation.
 - **No analytics in v1.** Sentry optional, with no location data.
-- Data: OpenStreetMap via Overpass (`shop=alcohol`). No Google Places (needs billing).
-- Location is processed on-device only. No history stored.
+- Data: Google Places API (New), Nearby Search with `liquor_store`. Google Cloud billing is required.
+- Location is used while the app is active and sent to the request service and Google for searches. Do not retain location history.
 - Portrait only.
 - Storage: AsyncStorage (works in Expo Go). MMKV is an optional later swap (needs a dev build).
 
 ### 2.2 Costs
+
 | Item | Cost |
 |---|---|
-| Development, data, tooling (libraries, Overpass, GitHub, CI, Expo Go, Sentry free tier) | **$0** |
+| Development tooling (libraries, GitHub, CI, Expo Go) | **$0** within free tiers |
+| Google Places and request service | Usage based. Nearby Search Pro has 5,000 free monthly requests and starts at US$32 per 1,000 afterward. Enterprise has 1,000 free and starts at US$35 per 1,000 afterward. Opening hours trigger Enterprise. Hosting may also cost money. Verify current regional pricing before launch. |
 | Android APK via GitHub Release | **$0** |
 | Google Play account | one-time **$25** (optional, at the end) |
 | Apple Developer Program | **$99/year** (optional, at the end) |
@@ -67,8 +73,10 @@ Walking/driving ETA, other categories, favorites, AR view, widget, Watch app, sh
 Verify store fees and free-tier limits before paying.
 
 ### 2.3 Constraints that shape the design
-- Overpass is shared and public: expect slowness and rate limits. Mitigate with small radii, caching, one in-flight request, endpoint failover, courteous User-Agent.
-- OSM data is community-maintained: coverage and `opening_hours` quality vary. "Open now" is approximate and labeled so.
+
+- Google Places charges per successful request based on the highest tier field requested. Use distance ranking, up to 20 results, one in-flight request, and movement and refresh triggers to limit usage.
+- Google Places coverage and hours can vary. Label unknown hours and remind users to check before travelling. Follow Google attribution and storage requirements.
+- Reference [Nearby Search](https://developers.google.com/maps/documentation/places/web-service/nearby-search), [field tiers](https://developers.google.com/maps/documentation/places/web-service/data-fields), [pricing](https://developers.google.com/maps/billing-and-pricing/pricing), and [Places policies](https://developers.google.com/maps/documentation/places/web-service/policies).
 - Compass sensors need a real device (simulators can't test heading).
 - Expo Go limits: only bundled modules work. Everything in section 3 is chosen to work in Expo Go.
 
@@ -90,8 +98,8 @@ Verify store fees and free-tier limits before paying.
 | Keep awake | `expo-keep-awake` | Compass screen only |
 | Units/region | `expo-localization` | Default units, region code |
 | Network | `@react-native-community/netinfo` | Offline banner |
-| Storage | `@react-native-async-storage/async-storage` | Settings, cache |
-| Hours | `opening_hours` (npm) | Parse OSM hours |
+| Storage | `@react-native-async-storage/async-storage` | Settings and age confirmation |
+| Hours | Google Places `currentOpeningHours` | Open status and next transition when available |
 | Fonts | `@expo-google-fonts/pirata-one`, `@expo-google-fonts/im-fell-english`, `expo-font` | Bundled offline |
 | Confetti | `react-native-confetti-cannon` | JS-only |
 | Tests | `jest-expo`, `@testing-library/react-native`, Maestro | Unit, component, E2E |
@@ -101,6 +109,7 @@ Verify store fees and free-tier limits before paying.
 | Crash (optional) | `@sentry/react-native` | `sendDefaultPii: false` |
 
 ### 3.2 Project creation
+
 ```bash
 npx create-expo-app@latest liquorCompass
 cd liquorCompass
@@ -112,12 +121,14 @@ npx expo install expo-location expo-sensors expo-haptics expo-audio \
   @react-native-async-storage/async-storage @react-native-community/netinfo \
   @expo-google-fonts/pirata-one @expo-google-fonts/im-fell-english
 
-npm install zustand opening_hours react-native-confetti-cannon
+npm install zustand react-native-confetti-cannon
 npm install -D jest-expo @testing-library/react-native @types/jest prettier
 ```
+
 Run with `npx expo start`, open in **Expo Go** on a real phone.
 
 ### 3.3 Conventions
+
 - `strict: true`; alias `@/*` to `src/*`.
 - Pure logic (geo, smoothing, selection, normalization, hours) lives in `src/utils` / `src/services` with **no React imports**, so it is trivially testable.
 - Sensors and network only in hooks and services, never in components.
@@ -129,27 +140,15 @@ Run with `npx expo start`, open in **Expo Go** on a real phone.
 ## 4. Architecture
 
 ### 4.1 Data flow
-```
- GPS (expo-location)             Compass (expo-location heading)
-        |                                   |
-   useLocation                         useHeading
-   {lat,lng,accuracy,speed}      {smoothed heading, calibration flag}
-        |                                   |
-        +--------------+     +--------------+
-                       |     |
-               useNearestStore                 Overpass service
-        (filter, sort, stickiness,  <------   (query, failover, normalize)
-         re-query rules)                              |
-                       |                         Cache (AsyncStorage)
-                       v
-              { target, distance, bearing, status }
-                       |
-                       v
-     Compass screen: needle angle = bearing - heading
-     (Reanimated shared values drive dial + needle on the UI thread)
-```
+
+GPS → useLocation → useNearestStore → request service → Google Places Nearby Search
+Compass → useHeading → Reanimated heading values
+useNearestStore → normalize results → select eligible target → compass and details
+
+The request service is the proposed deployment for the Places web service. It returns the requested fields for the active search. Settings stay on the device. See section 7 for request budgets and data handling.
 
 ### 4.2 Folder structure
+
 ```
 liquorCompass/
   app/                         # Expo Router routes (thin)
@@ -160,12 +159,12 @@ liquorCompass/
     components/
       ParchmentScreen  ScrollCard  InkButton  Badge  CompassDial  Needle
       DistanceReadout  DirectionHint  StatusBanner  CalibrationSheet
-      DrivingOverlay  MiniTreasureMap  SettingsRow  FooterCredit  ArrivalLayer
+      DrivingOverlay  TreasureIllustration  SettingsRow  FooterCredit  ArrivalLayer
     hooks/
       useLocation  useHeading  useNearestStore  useSpeedGate  useClock
       useShake  useReduceMotion  useFeedback
     services/
-      overpass  normalize  openingHours  cache  maps  audio
+      places  normalize  openingHours  maps  audio
     utils/
       geo  angles  smoothing  selection  format  hash  types
     store/      settings  session
@@ -177,6 +176,7 @@ liquorCompass/
 ```
 
 ### 4.3 Navigation
+
 | Route | Screen | Presentation |
 |---|---|---|
 | `/age-gate` | Age Gate | Full screen, no back |
@@ -191,6 +191,7 @@ liquorCompass/
 ## 5. Domain Types and Constants
 
 ### 5.1 Types
+
 ```ts
 export interface LatLng { lat: number; lng: number }
 
@@ -199,7 +200,7 @@ export interface Store {
   name: string;             // never empty; fallback "Liquor store"
   lat: number; lng: number;
   address?: string;
-  openingHours?: string;    // raw OSM opening_hours
+  openingHours?: { openNow?: boolean; nextOpenTime?: string; nextCloseTime?: string; observedAt: number };
   phone?: string; website?: string;
 }
 
@@ -213,35 +214,35 @@ export interface OpenStatus {
 export interface Candidate { store: Store; distance: number; bearing: number; status: OpenStatus }
 ```
 
-### 5.2 Constants (`src/constants/config.ts`)
+### 5.2 Constants
+
 | Constant | Value | Meaning |
 |---|---|---|
-| `SEARCH_RADII_M` | `[2000, 10000, 30000, 75000]` | Progressive radii |
-| `OVERPASS_TIMEOUT_S` | 15 (25 if radius > 30 km) | Server query timeout |
-| `FETCH_ABORT_MS` | 12000 (28000 if radius > 30 km) | Client abort |
-| `ENDPOINT_COOLDOWN_MS` | 60000 | Skip a failing endpoint |
-| `CACHE_TTL_MS` | 30 min | Fresh window |
-| `CACHE_MAX_ENTRIES` | 5 | LRU |
-| `REQUERY_MOVE_M` | 300 | Re-query after moving this far |
-| `REQUERY_AGE_MS` | 10 min | Or when data this old |
-| `GPS_DISTANCE_INTERVAL_M` | 10 | watchPosition distanceInterval |
-| `GPS_TIME_INTERVAL_MS` | 2000 | watchPosition timeInterval |
-| `NO_FIX_TIMEOUT_MS` | 20000 | Then "No GPS" |
-| `HEADING_ALPHA` | 0.25 | Smoothing factor |
-| `HEADING_MIN_DELTA_DEG` | 2 | Ignore smaller changes |
-| `HEADING_MIN_INTERVAL_MS` | 50 | Throttle (about 20 Hz) |
-| `NEEDLE_TIMING_MS` | 120 | Linear timing per update |
-| `STICKY_RATIO` / `STICKY_MIN_GAIN_M` | 0.85 / 50 | New store must be 15% and 50 m closer |
-| `ALIGN_ENTER_DEG` / `ALIGN_EXIT_DEG` | 5 / 8 | Alignment hysteresis |
-| `ALIGN_HAPTIC_COOLDOWN_MS` | 1500 | Min gap between haptics |
-| `ARRIVE_ENTER_M` / `ARRIVE_EXIT_M` | 30 / 50 | Arrival hysteresis |
-| `DRIVING_SPEED_MPS` | 4.2 (about 15 km/h) | Speed threshold |
-| `DRIVING_HOLD_MS` | 5000 | Must exceed this long to trigger |
-| `DRIVING_RESUME_MS` | 10000 | Below threshold this long to resume |
-| `PASSENGER_OVERRIDE_MS` | 10 min | "I'm a passenger" |
-| `DESERT_RADIUS_M` | 75000 | Beyond = no stores |
-| `CALIBRATION_ACCURACY_MAX` | 1 | Heading accuracy at or below = recalibrate (verify scale on device) |
-| `STATUS_TICK_MS` | 60000 | Re-evaluate open/closed |
+| SEARCH_RADII_M | [2000, 10000, 30000, 50000] | Progressive Nearby Search circles |
+| PLACES_MAX_RESULTS | 20 | Maximum results per request |
+| SEARCH_REQUEST_BUDGET | 8 | Maximum requests per scan, including subdivisions |
+| MONTHLY_FREE_LIMIT | 1000 | Default global Nearby Search Enterprise allowance per billing account |
+| PLACES_TIMEOUT_MS | 12000 | Client request timeout |
+| REQUERY_MOVE_M | 300 | Reconsider search after moving this far |
+| REQUERY_AGE_MS | 10 min | Refresh active results when this old |
+| REFRESH_COOLDOWN_MS | 10000 | Manual refresh rate limit |
+| REQUERY_RESUME_MS | 5 min | Refresh after time in background |
+| GPS_DISTANCE_INTERVAL_M | 10 | watchPosition distanceInterval |
+| GPS_TIME_INTERVAL_MS | 2000 | watchPosition timeInterval |
+| NO_FIX_TIMEOUT_MS | 20000 | Then show No GPS |
+| HEADING_ALPHA | 0.25 | Smoothing factor |
+| HEADING_MIN_DELTA_DEG | 2 | Ignore smaller changes |
+| HEADING_MIN_INTERVAL_MS | 50 | Heading throttle |
+| NEEDLE_TIMING_MS | 120 | Needle animation |
+| STICKY_RATIO / STICKY_MIN_GAIN_M | 0.85 / 50 | Target switching thresholds |
+| ALIGN_ENTER_DEG / ALIGN_EXIT_DEG | 5 / 8 | Alignment hysteresis |
+| ALIGN_HAPTIC_COOLDOWN_MS | 1500 | Haptic interval |
+| ARRIVE_ENTER_M / ARRIVE_EXIT_M | 30 / 50 | Arrival hysteresis |
+| DRIVING_SPEED_MPS | 4.2 | Driving threshold |
+| DRIVING_HOLD_MS / DRIVING_RESUME_MS | 5000 / 10000 | Driving gate timing |
+| PASSENGER_OVERRIDE_MS | 10 min | Passenger override |
+| CALIBRATION_ACCURACY_MAX | 1 | Heading calibration threshold |
+| STATUS_TICK_MS | 60000 | Re-evaluate displayed status
 
 ---
 
@@ -250,6 +251,7 @@ export interface Candidate { store: Store; distance: number; bearing: number; st
 All pure functions with unit tests (section 13).
 
 ### 6.1 Distance and bearing (`utils/geo.ts`)
+
 ```ts
 const R = 6371008.8; // meters
 const toRad = (d: number) => (d * Math.PI) / 180;
@@ -272,6 +274,7 @@ export function initialBearing(a: LatLng, b: LatLng): number {
 ```
 
 ### 6.2 Angle helpers (`utils/angles.ts`)
+
 ```ts
 /** Signed shortest rotation from `from` to `to`, in (-180, 180]. */
 export const shortestDelta = (from: number, to: number) =>
@@ -287,7 +290,9 @@ export const relativeAngle = (bearing: number, heading: number) =>
 ```
 
 ### 6.3 Heading smoothing (`utils/smoothing.ts`)
+
 Average the unit vector (sin/cos), not the raw angle. A raw average of 359 and 1 gives 180; the vector average gives about 0.
+
 ```ts
 export class HeadingSmoother {
   private x = 0; private y = 0; private ready = false;
@@ -303,12 +308,14 @@ export class HeadingSmoother {
 ```
 
 ### 6.4 Which heading to use
+
 - Prefer `trueHeading` when `>= 0`; else `magHeading` (`trueHeading` is `-1` when unavailable, e.g. before a location fix).
 - `accuracy` from the heading callback sets `needsCalibration` (`accuracy <= CALIBRATION_ACCURACY_MAX`). The scale differs across platforms, so verify on real devices.
 - Throttle by `HEADING_MIN_INTERVAL_MS`; ignore changes under `HEADING_MIN_DELTA_DEG`.
 - Fallback only if devices prove flaky: derive heading from the Magnetometer with tilt compensation.
 
 ### 6.5 Target selection with stickiness (`utils/selection.ts`)
+
 ```ts
 export function pickTarget(
   user: LatLng, stores: Store[],
@@ -335,14 +342,17 @@ export function pickTarget(
   return clearlyCloser ? best : current;
 }
 ```
+
 - If the current target becomes ineligible (just closed), it drops out of `eligible` and `best` wins.
 - Distance and bearing are recomputed on every GPS update. The store list is refetched only under 7.6.
 
 ### 6.6 Arrival and alignment (hysteresis)
+
 - **Arrived:** enter at `distance < 30 m`, exit at `> 50 m`. If GPS `accuracy` is worse than the distance (e.g. accuracy 40 m, distance 25 m), still show arrival but with the soft copy "Ye be somewhere around here."
 - **Aligned:** enter at `abs(shortestDelta(0, relative)) < 5°`, exit above 8°. Haptic fires only on entry and at most once per `ALIGN_HAPTIC_COOLDOWN_MS`.
 
 ### 6.7 Formatting (`utils/format.ts`)
+
 | Units | Range | Format | Example |
 |---|---|---|---|
 | Metric | under 1 km | meters, nearest 10 | "450 m" |
@@ -355,6 +365,7 @@ export function pickTarget(
 **Eight-point direction words** (accessibility and direction hint): N, NE, E, SE, S, SW, W, NW, in 45° buckets centered on each direction.
 
 **Direction hint bins** (relative angle, 0 = straight ahead):
+
 | Relative angle | Hint |
 |---|---|
 | within 10° of 0 | "Straight ahead" |
@@ -366,94 +377,52 @@ export function pickTarget(
 
 ---
 
-## 7. Data Layer (Overpass)
+## 7. Data Layer (Google Places)
 
-### 7.1 Query
-```
-[out:json][timeout:15];
-nwr["shop"="alcohol"](around:{RADIUS},{LAT},{LNG});
-out center tags;
-```
-- `nwr` = nodes, ways, relations. `out center` gives a point for ways/relations.
-- Format coordinates with `toFixed(5)`. For `RADIUS > 30000` use `[timeout:25]`.
-- Optional later: also query `shop=wine` where wine shops are mapped separately.
+### 7.1 Nearby Search
 
-### 7.2 Endpoints and failover (`services/overpass.ts`)
-- Endpoint list lives in config (verify they are still live before relying on them):
-  - `https://overpass-api.de/api/interpreter`
-  - `https://overpass.private.coffee/api/interpreter`
-  - `https://overpass.kumi.systems/api/interpreter`
-- `POST`, `Content-Type: application/x-www-form-urlencoded`, body `data=<urlencoded query>`.
-- Descriptive `User-Agent`, e.g. `liquorCompass/1.0 (contact: your@email)` (iOS may override; acceptable).
-- Timeout via `AbortController` (`FETCH_ABORT_MS`).
-- On network error, HTTP 429/502/503/504, or malformed JSON: mark the endpoint cooling down for `ENDPOINT_COOLDOWN_MS` and try the next.
-- If all fail: wait 1 s, then 3 s, and retry the round. Then return a typed error (`NETWORK`, `RATE_LIMITED`, `TIMEOUT`, `BAD_RESPONSE`).
-- **One in-flight request at a time**; a newer request cancels the older.
-- Never poll on a timer; query only on the 7.6 triggers.
+Use Places API (New), POST https://places.googleapis.com/v1/places:searchNearby. Request includedTypes ["liquor_store"], rankPreference "DISTANCE", maxResultCount 20 and a locationRestriction circle centered on the current fix. Radius is in meters and must be at most 50,000. Send the field mask places.id,places.displayName,places.location,places.formattedAddress,places.businessStatus,places.currentOpeningHours,places.attributions. Request additional fields only when needed.
 
-### 7.3 Normalization (`services/normalize.ts`)
-| Field | Rule |
-|---|---|
-| `id` | `${type}/${id}` |
-| `lat`, `lng` | node `lat`/`lon`; way/relation `center.lat`/`center.lon`. Drop if missing or out of range |
-| `name` | first non-empty of `name`, `name:en`, `brand`, `operator`, else "Liquor store" |
-| `address` | `addr:housenumber addr:street, addr:city` (skip empty parts), else `addr:full` |
-| `openingHours` | `tags.opening_hours` |
-| `phone`, `website` | `phone` or `contact:phone`; `website` or `contact:website` |
+Search progressively at 2, 10, 30 and 50 km, stopping when an eligible result is found. Each successful request bills once at the highest requested field tier regardless of how many places are returned. Current opening hours trigger Enterprise. Removing hours makes the nearby search Pro for the other listed fields. See the pricing links in 2.3.
 
-Exclude elements tagged `disused:shop`, `abandoned:shop`, or `access=private`.
-**Dedupe:** same lowercase name within 40 m: keep the one with more tags (a node and its building outline often both exist).
+### 7.2 Request lifecycle (services/places.ts)
 
-### 7.4 Opening hours (`services/openingHours.ts`)
-`getOpenStatus(store, now, region?) => OpenStatus`
-- No `openingHours`: `unknown`.
-- Parse with `opening_hours` inside `try/catch`, passing `{ lat, lon, address: { country_code: region?.toLowerCase() } }` so public-holiday rules can resolve (region from `expo-localization`).
-- Parser throws, or `getUnknown(now)` true: `unknown`.
-- Else `getState(now)` gives open/closed and `getNextChange(now)` gives `closesAt`/`opensAt`.
-- **Labels:** open and closing under 60 min: "Open · closes in 45 min"; open: "Open · closes 9 PM"; closed: "Closed · opens 10 AM" (add weekday if not today or tomorrow); unknown: "Hours unknown". Use the device's locale and 12/24-hour setting.
-- Cache the raw string, **not** the computed status. Recompute every `STATUS_TICK_MS` and on resume.
-- The library is large. Keep it behind this single function so it can be swapped or lazy-loaded if Hermes or bundling misbehaves.
+The app calls the proposed request service for the active scan. The service calls Google Places and returns the needed response fields and attribution. Track request count and cost estimates by tier. Configure a project usage budget and alert the operator as usage grows. Budgets are alerts and do not automatically stop charges.
 
-### 7.5 Cache (`services/cache.ts`)
-One AsyncStorage key `lc:cache:v1`, an LRU array (max 5):
-```ts
-interface CacheEntry {
-  v: 1; centerLat: number; centerLng: number;
-  radius: number; fetchedAt: number; stores: Store[];
-}
-```
-**Coverage rule.** An entry can answer for a user at `u` if the nearest eligible candidate at distance `d` satisfies:
-```
-haversine(u, entryCenter) + d <= entry.radius
-```
-Every store within `radius - moved` of the user is inside the cached circle, so no unseen store can be closer than `d`. If the test fails, refetch (or use the entry only as a stale/offline fallback).
-- **Fresh:** younger than `CACHE_TTL_MS` and passes coverage: no network call.
-- **Stale:** show immediately on launch, refresh in the background, keep as offline fallback.
-- Corrupt JSON or version mismatch: discard, never crash.
+Allow one active scan. A newer scan cancels the older one. Apply a timeout and bounded retries for transient failures, with backoff. Surface network, quota, timeout and invalid response errors. Honor the scan request budget, including retries. No periodic network polling. Keep debug logs free of full location and response data in production.
+
+**Free allowance stop.** Before each Google request, including retries and subdivisions, the request service atomically reserves one event against a durable monthly counter for the applicable SKU. The current field mask uses Nearby Search Enterprise, with a global allowance of 1,000 events per month. Count attempts conservatively, including failures and uncertain outcomes. Include existing usage and other projects sharing the billing account. Align the reset with the billing period.
+
+If no allowance remains, do not send the request. Return FREE_TIER_EXHAUSTED with the next reset date. If usage cannot be determined, pause requests and return USAGE_UNAVAILABLE. Never switch to another paid tier automatically.
+
+Google normally bills usage beyond the allowance. API quota errors are separate. Reconcile the counter with billing reports, which may lag. Other callers on the same billing account can consume allowance outside this service, so this cannot guarantee zero charges when there are other callers. Google supports daily method quotas as an additional limit. Budget alerts alone do not stop requests. Hosting and other SKUs can still incur charges. See [Google usage and billing](https://developers.google.com/maps/documentation/places/web-service/usage-and-billing).
+
+### 7.3 Normalize and select
+
+Map id, displayName.text, location.latitude/longitude and formattedAddress to Store. Drop invalid coordinates and permanently closed businesses. Use businessStatus and currentOpeningHours.openNow for eligibility. Temporarily closed businesses are excluded by default and may be included with the closed setting. Missing hours remain unknown and eligible. Retain required attributions for display. Deduplicate by place ID and compute distance and bearing on device using section 6.5.
+
+Nearby Search returns at most 20 places. If all 20 are ineligible, a larger circle alone can return the same results. Subdivide the search area into smaller circles within the original area, filter results to the requested radius and deduplicate. Rank all eligible results by distance from the user. Limit subdivisions to the scan budget. If the budget is exhausted or coverage is incomplete, show a search limited state with retry instead of claiming no stores exist. The nearest result is based on the places Google returns.
+
+### 7.4 Opening hours (services/openingHours.ts)
+
+Use currentOpeningHours.openNow when present. Read nextOpenTime and nextCloseTime when available and format in the device locale. Show Open, Closed or Hours unknown, with the next transition if known. At a known transition, use the returned periods when sufficient to determine status, otherwise mark unknown and refresh on the next permitted trigger. Recompute labels on the clock tick and on resume. Hours are approximate.
+
+### 7.5 Data handling and offline behavior
+
+Google restricts prefetching and storage of Places content. Place IDs may be stored indefinitely; other content may be stored only where the applicable terms expressly allow it. For v1, keep the active response in session memory for display, discard it when the session ends, and do not persist store responses or prefetch. Do not use the old AsyncStorage store cache or its coverage rule. Persist settings and age confirmation as before.
+
+When offline, show the offline state and offer retry on reconnection. A cold launch cannot promise a nearest store offline. Review any future storage exception against the applicable Google terms before implementation. See the Places policies in 2.3.
 
 ### 7.6 Re-query policy
-Fetch when any is true:
-1. No usable cache on launch.
-2. Moved more than `REQUERY_MOVE_M` from the last fetch center.
-3. Last fetch older than `REQUERY_AGE_MS` and the app is foregrounded.
-4. Coverage rule fails.
-5. Pull-to-refresh or shake (rate-limited to once per 10 s).
-6. App foregrounded after more than 5 minutes away.
 
-**Progressive radius:**
-```
-for radius in SEARCH_RADII_M:
-    stores = fetch(radius)               # with failover
-    if any store is eligible (per filter): save cache; return
-return NO_STORES                         # "desert" state
-```
-Expose the current radius to the UI ("Searching 10 km around ye…").
+Search when there is no active result, the user moves more than 300 m from the search center, active results are older than 10 minutes while foregrounded, or the app resumes after more than 5 minutes away. Pull to refresh or shake requests a new scan at most once per 10 seconds. Search on reconnection. Use the same request budget for progressive radii and subdivisions. Recompute target distance, bearing and status labels locally as GPS updates arrive.
 
----
+On FREE_TIER_EXHAUSTED, stop the scan and suppress automatic requests until the next billing period. Manual retry checks availability first. Mark any displayed result as partial if the limit interrupted a scan.
 
 ## 8. State, Hooks, State Machine
 
 ### 8.1 Persisted settings (`store/settings.ts`, Zustand `persist` to AsyncStorage)
+
 ```ts
 interface SettingsState {
   ageConfirmed: boolean; ageConfirmedAt?: number;
@@ -465,22 +434,26 @@ interface SettingsState {
   passengerUntil?: number;               // epoch ms
 }
 ```
+
 Set `version: 1` and a migration stub from day one.
 
 ### 8.2 Session store (`store/session.ts`, not persisted)
+
 `stores`, `fetchState` (`idle | searching | error | ok`), `searchRadius`, `lastFetchAt`, `lastFetchCenter`, `error`, `currentTargetId`, `isStale`, `isOffline`.
 
 ### 8.3 Hooks
-- **`useLocation()`**: checks/requests foreground permission; exposes `permission: undetermined | granted | denied | blocked` and `servicesEnabled` (`Location.hasServicesEnabledAsync`). `watchPositionAsync({ accuracy: Balanced, distanceInterval: 10, timeInterval: 2000 })`. Exposes `{ coords, accuracy, speed, hasFix, noFixTimedOut }`. Starts when the compass screen is focused and the app is active; removes the subscription on blur, background, unmount.
-- **`useHeading()`**: `watchHeadingAsync`, same lifecycle. Per sample: choose true/magnetic, throttle, smooth with `HeadingSmoother`, then write to Reanimated shared values (`headingUnwrapped` via `nextUnwrapped`). **No `setState` per sample**; only `needsCalibration` and `hasHeading` are React state.
-- **`useNearestStore(coords)`**: owns the re-query policy, calls Overpass and cache, runs `pickTarget` on every coordinate change, keeps `currentTargetId` sticky, recomputes status on the clock tick. Returns `{ target, fetchState, searchRadius, isStale, isOffline, error, refresh() }`.
-- **`useSpeedGate(speed)`**: triggers when `speed > DRIVING_SPEED_MPS` continuously for `DRIVING_HOLD_MS`; releases after `DRIVING_RESUME_MS` below; honors `passengerUntil`. Speed `null` or `-1` = unknown, not driving.
-- **`useClock(ms)`**: ticking `Date`, paused in background.
-- **`useShake()`**: accelerometer magnitude above about 1.8 g twice within 600 ms, 10 s cooldown.
-- **`useReduceMotion()`**: wraps Reanimated's `useReducedMotion`.
-- **`useFeedback()`**: haptics and sound, respects toggles, rate-limited (5.2).
+
+- `useLocation()`: checks/requests foreground permission; exposes `permission: undetermined | granted | denied | blocked` and `servicesEnabled` (`Location.hasServicesEnabledAsync`). `watchPositionAsync({ accuracy: Balanced, distanceInterval: 10, timeInterval: 2000 })`. Exposes `{ coords, accuracy, speed, hasFix, noFixTimedOut }`. Starts when the compass screen is focused and the app is active; removes the subscription on blur, background, unmount.
+- `useHeading()`: `watchHeadingAsync`, same lifecycle. Per sample: choose true/magnetic, throttle, smooth with `HeadingSmoother`, then write to Reanimated shared values (`headingUnwrapped` via `nextUnwrapped`). **No** `setState` **per sample**; only `needsCalibration` and `hasHeading` are React state.
+- `useNearestStore(coords)`: owns the re-query policy, calls the Places service, runs `pickTarget` on every coordinate change, keeps `currentTargetId` sticky, recomputes status on the clock tick. Returns `{ target, fetchState, searchRadius, isStale, isOffline, error, refresh() }`.
+- `useSpeedGate(speed)`: triggers when `speed > DRIVING_SPEED_MPS` continuously for `DRIVING_HOLD_MS`; releases after `DRIVING_RESUME_MS` below; honors `passengerUntil`. Speed `null` or `-1` = unknown, not driving.
+- `useClock(ms)`: ticking `Date`, paused in background.
+- `useShake()`: accelerometer magnitude above about 1.8 g twice within 600 ms, 10 s cooldown.
+- `useReduceMotion()`: wraps Reanimated's `useReducedMotion`.
+- `useFeedback()`: haptics and sound, respects toggles, rate-limited (5.2).
 
 ### 8.4 Compass screen state machine (first match wins)
+
 | # | Condition | Screen |
 |---|---|---|
 | 1 | Permission undetermined | Permission explainer |
@@ -488,13 +461,15 @@ Set `version: 1` and a migration stub from day one.
 | 3 | Driving gate active, no passenger override | Driving overlay |
 | 4 | No fix yet, under 20 s | Loading ("Sniffing out…") |
 | 5 | No fix after 20 s | No-GPS state |
-| 6 | No cache and fetching | Loading with radius text |
-| 7 | No cache and fetch error | Error state |
-| 8 | Zero eligible stores within 75 km | Desert state |
+| 6 | No active result and fetching | Loading with radius text |
+| 7 | No active result and fetch error | Error state |
+| 8 | Completed search with zero eligible stores within 50 km | Desert state |
+| 8a | Search budget exhausted or results incomplete | Search limited state |
+| 8b | Monthly free allowance exhausted | Usage-limit error |
 | 9 | Distance below arrival threshold | Arrival state |
 | 10 | Otherwise | Normal compass |
 
-Banners stack on top of states 9 and 10 (non-blocking, one at a time, in priority): offline/stale, calibration, low GPS accuracy.
+Banners stack on top of states 9 and 10 (non-blocking, one at a time, in priority): offline, calibration, low GPS accuracy.
 
 ---
 
@@ -503,9 +478,11 @@ Banners stack on top of states 9 and 10 (non-blocking, one at a time, in priorit
 Reference frame **390 × 844 pt** portrait (matches wireframes). Must work from 320 to 430 pt wide and with large system text. Units are points (dp).
 
 ### 9.1 Visual language
+
 Aged treasure map: parchment surfaces, dark-brown ink lines, red "X marks the spot", teal sea accents, gold hub. Chunky outlined buttons like inked labels. Every screen sits inside a decorative double-line border inset 8 pt (4 pt double rule, 6 pt radius, `pointerEvents: none`).
 
 ### 9.2 Color tokens (`theme/tokens.ts`)
+
 Default follows the system setting. Verify every text/background pair with a contrast checker (4.5:1 body, 3:1 large text and graphics).
 
 | Token | Day ("Parchment") | Night ("Lantern") | Use |
@@ -525,6 +502,7 @@ Default follows the system setting. Verify every text/background pair with a con
 Never use color alone to convey status (see badges in 9.4).
 
 ### 9.3 Typography
+
 Fonts bundled via `@expo-google-fonts`, loaded with `useFonts` before the splash hides. Fallback: `Georgia, serif`.
 
 | Style | Family | Size / line | Use |
@@ -541,6 +519,7 @@ Fonts bundled via `@expo-google-fonts`, loaded with `useFonts` before the splash
 `maxFontSizeMultiplier`: 1.2 for `display`/`title`, 1.5 for the rest. Text-heavy screens must scroll. Never put long text in fixed-height boxes.
 
 ### 9.4 Spacing, shape, components
+
 **Spacing:** 4, 8, 12, 16, 24, 32. **Radii:** 6 (buttons, map), 8 (cards), 20 (badges). **Borders:** 3 (buttons, cards), 4 (dial), 2 (badges). **Min touch target:** 48 × 48. **Screen padding:** 18 outer plus 8 to 16 inner. Respect safe-area insets.
 
 | Component | Spec |
@@ -555,30 +534,35 @@ Fonts bundled via `@expo-google-fonts`, loaded with `useFonts` before the splash
 | `DirectionHint` | Small `hint` text under the dial |
 | `StatusBanner` | Full width, 48 pt tall, `panel` bg, 2 pt border, icon + one line + optional action. Variants: offline/stale, calibration, low accuracy |
 | `CalibrationSheet`, `DrivingOverlay` | Modal overlays on `scrim` (9.6) |
-| `MiniTreasureMap` | Decorative SVG (9.5.4), no tiles, no network |
+| `TreasureIllustration` | Decorative SVG (9.5.4), no geographic data or store markers |
 | `SettingsRow` | Min height 56, label left, control right, switch with ink border and `teal` on-state |
-| `FooterCredit` | `caption`, centered: "© OpenStreetMap contributors" (links to the OSM copyright page) |
+| `FooterCredit` | Google Maps attribution for displayed Places data, following 11.4 |
 | `ArrivalLayer` | Confetti cannon plus pulsing X (9.7) |
 
 ### 9.5 Screens
 
 #### 9.5.1 Age Gate (`/age-gate`) (wireframe 1)
+
 Centered column, padding 36 top and 16 sides, space-between:
+
 1. **Logo block:** 120 pt compass-rose SVG, "liquorCompass" in `display`, tagline "Ahoy! Yer thirst has a heading." (19 pt).
 2. **Scroll panel** (`ScrollCard`, padding 22 × 18, gap 14): heading "Parley first, matey" (`h2`); body "Only sailors of legal drinking age may read this map."; primary "Aye, I be of age"; secondary "Nay, take me ashore".
 3. **Footer:** "Please drink responsibly. Never drink and drive." (15 pt, centered).
 
 Behavior:
+
 - **Aye:** set `ageConfirmed = true`, `ageConfirmedAt = Date.now()`, navigate to `/compass` (replace).
 - **Nay:** show a decline view in place: heading "The map stays rolled up", body "Come back when ye be of legal age. Safe travels!", button "Back". Do not persist a decline.
 - Wording is jurisdiction-neutral because the legal age varies (18, 19, 21). No birthdate. It is a self-attested soft gate, documented as such.
 
 #### 9.5.2 Permission screens
-**Explainer** (before the system prompt): heading "Chart yer position"; body "liquorCompass uses yer location, only while the app is open, to point to the nearest store. We don't save it. Store searches go to OpenStreetMap's public servers."; primary "Allow location"; secondary "Not now" (goes to the denied screen).
+
+**Explainer** (before the system prompt): heading "Chart yer position"; body "liquorCompass uses yer location, only while the app is open, to point to the nearest store. We don't save it. Store searches send yer approximate location to our request service and Google Places."; primary "Allow location"; secondary "Not now" (goes to the denied screen).
 
 **Denied / blocked / services off:** heading "Without yer location, the map be blank"; body adapts ("Allow location in Settings so the compass can find ye" or "Turn on Location Services to continue"); primary "Open Settings" (`Linking.openSettings()`); secondary "Try again" (re-check, re-prompt if still allowed). Re-check permission on app foreground.
 
 #### 9.5.3 Compass (`/compass`, home) (wireframe 2)
+
 | Block | Spec |
 |---|---|
 | Header row (56) | Centered "liquorCompass" (`title`). **Gear icon button** 48 × 48 on the right opens `/settings` (delta from wireframe) |
@@ -591,6 +575,7 @@ Behavior:
 | Footer | `FooterCredit` plus "Hours may be approximate" |
 
 **Dial SVG** (viewBox 300 × 300, center 150,150):
+
 ```
 Face:       circle r=140, fill=dial, stroke=ink, stroke-width=5
 Inner ring: circle r=116, fill=none, stroke=ink, stroke-width=2, dasharray 6 6
@@ -598,14 +583,18 @@ Letters:    N (150,40)  E (268,161)  S (150,280)  W (32,161)
             Pirata One 28-30, fill=ink, text-anchor=middle
 Ticks:      (optional) 8 short ink lines every 45 degrees on the r=140 ring
 ```
+
 **Needle SVG** (same viewBox, separate layer, drawn pointing up):
+
 ```
 Blade:  path "M150 150 L137 150 L150 56 L163 150 Z"  fill=red, stroke=ink, width=2
 Tail:   path "M150 150 L140 200 L160 200 Z"          fill=ink
 X mark: path "M140 38 L160 58 M160 38 L140 58"       stroke=red, width=6, round caps
 Hub:    circle cx=150 cy=150 r=9                     fill=gold, stroke=ink, width=3
 ```
+
 **Rotation model** (two `Animated.View` layers, same center):
+
 - Dial: `-heading` (letters stay aligned with real directions).
 - Needle: `bearing - heading` (points at the store relative to where the phone faces).
 - Both from shared values via `withTiming(unwrapped, { duration: 120, easing: Easing.linear })`. Unwrapped angles (6.2) stop the needle spinning the long way past north.
@@ -614,36 +603,32 @@ Hub:    circle cx=150 cy=150 r=9                     fill=gold, stroke=ink, widt
 **Small screens:** if available height is under 700 pt, shrink the dial first (min 220 pt), then gaps, then allow scrolling.
 
 #### 9.5.4 Store Details, "The Chart" (`/details`) (wireframe 3)
+
 | Block | Spec |
 |---|---|
 | Header row (48) | Back button 48 × 48 ("←", `accessibilityLabel="Back to compass"`), title "The Chart" (`title`, 32) |
-| Mini treasure map | Width = screen width minus 44, height 250, 3 pt ink border, 6 pt radius, `dial` bg |
-| Store card | Name (`h2`), address, "Today: 10 AM – 9 PM" or status label, "Hours come from community map data." |
+| Treasure illustration | Width = screen width minus 44, height 250, 3 pt ink border, 6 pt radius, `dial` bg |
+| Store card | Name (`h2`), address, "Today: 10 AM – 9 PM" or status label, "Hours come from Google Places and may be approximate." |
 | Primary | "Sail there with Maps" |
 | Secondary | "Share the loot" |
 | Footer | `FooterCredit` |
 
 Whole screen scrolls. Data comes from the current target in the session store; if there is none, go back to `/compass`.
 
-**Mini treasure map algorithm** (decorative, drawn locally):
-1. Offset user to store: `east = d × sin(bearing)`, `north = d × cos(bearing)` (meters).
-2. Place both points symmetrically about the map center, north up: `userPx = center − (east, −north) × s/2`, `storePx = center + (east, −north) × s/2`, with `s = min((W − 2p) / max(|east|, 1), (H − 2p) / max(|north|, 1))`, `p = 40`.
-3. If the points would be under 80 px apart, scale up to 80 px (symbolic, not to scale).
-4. Trail: quadratic Bézier user to store, control point at the midpoint offset perpendicular by 18% of the length, sign from a hash of the store id (stable). Stroke ink, width 3, `strokeDasharray="3 9"`, round caps.
-5. Markers: teal dot (r=9, ink stroke) "You" with label below; red X (8 pt stroke) "Loot" with label above or below, whichever avoids the trail.
-6. Decorations seeded from the id hash: two or three `sea` shapes, one small island, a mini compass rose with an "N" arrow in a corner (map is always north-up).
-7. Distance label ("1.2 km") at the trail midpoint.
-8. Accessibility: the whole map is one element labeled "Map sketch: store is 1.2 kilometres to the north-east."
+**Treasure illustration** is a decorative pirate motif drawn locally. It contains no geographic representation, place markers or route. The compass and distance readout convey the direction to the store. If a geographic map is required, use a Google Map with the required attribution and revisit the Expo build requirements.
 
 **Share text:** "Found the nearest bottle with liquorCompass: {name}, {distance} away." via `Share.share`. Never include the user's coordinates.
 
 **Maps link** (`services/maps.ts`):
+
 - iOS: action sheet with Apple Maps (`http://maps.apple.com/?daddr={lat},{lng}&dirflg=w`) and Google Maps (`https://www.google.com/maps/dir/?api=1&destination={lat},{lng}&travelmode=walking`).
 - Android: the Google Maps URL above.
 - Default travel mode is walking.
 
 #### 9.5.5 Settings, "Captain's Quarters" (`/settings`)
+
 Back button, title "Captain's Quarters", `SettingsRow` list:
+
 | Row | Control | Default |
 |---|---|---|
 | Distance units | Segmented: Metric / Imperial | From device region |
@@ -652,22 +637,25 @@ Back button, title "Captain's Quarters", `SettingsRow` list:
 | Haptics | Switch | On |
 | Theme | Segmented: System / Day / Night | System |
 | Responsible drinking | Opens a short text view | n/a |
-| Data and accuracy | "Locations and hours come from OpenStreetMap, a community-maintained map. They may be out of date." | n/a |
+| Data and accuracy | "Locations and hours come from Google Maps and may be out of date." | n/a |
 | Privacy policy | Opens hosted policy URL | n/a |
-| Map data credit | "© OpenStreetMap contributors" (opens OSM copyright page) | n/a |
+| Places attribution | Google Maps attribution and applicable third-party credits | n/a |
 | Open-source licenses | In-app list generated at build time | n/a |
 | Version | `expo-constants` version and build | n/a |
 
 Changing units or "include closed" re-runs target selection immediately (no refetch).
 
 ### 9.6 States, overlays, banners
+
 | State | Visual | Copy | Action |
 |---|---|---|---|
 | Loading (no fix or fetching) | Needle spinning slowly (1 turn per 3 s) | "Sniffing out the nearest bottle…" then "Searching 10 km around ye…" | none |
 | No GPS (20 s, no fix) | Dim dial, needle hidden | "Can't find ye on the map. Step outside or check Location settings." | "Try again" |
-| Error, no cache | Dimmed dial, torn-edge card | "The seas be rough. Tried another harbor." | "Try again" |
-| Desert (nothing within 75 km) | Empty dial, animated drifting dot | "Not a bottle in sight for 75 km. Ye be in the desert. Good luck." | "Look again" (or shake) |
-| Offline with cache | Normal compass plus banner | "Offline. Showing treasure last seen 12 min ago." | none |
+| Error, no active result | Dimmed dial, torn-edge card | "The seas be rough. Tried another harbor." | "Try again" |
+| Desert (completed search, nothing eligible within 50 km) | Empty dial, animated drifting dot | "Not a bottle in sight within 50 km." | "Look again" (or shake) |
+| Offline | Offline message, hide unavailable Places results | "Offline. Connect to find nearby stores." | Try again when connected |
+| Search budget exhausted | Search limited message | "The search was incomplete. Try again." | Try again |
+| Monthly free allowance exhausted | Usage-limit error | "Monthly free search allowance reached. Try again after {reset date}." | Check availability after reset |
 | Stale (refetching) | Normal compass plus small banner | "Updating the chart…" | none |
 | Low GPS accuracy (above 50 m) | Normal compass plus banner | "Yer position be fuzzy. Try stepping outside." | none |
 | Calibration needed | Banner plus optional sheet | Banner "Compass be confused." Sheet "Wave yer phone in a figure-8 to calibrate." | "Show me", "Done" |
@@ -678,6 +666,7 @@ Changing units or "include closed" re-runs target selection immediately (no refe
 **CalibrationSheet:** bottom sheet (about 45% height), animated figure-8 (lemniscate) SVG path with dash-offset animation (static under reduced motion), the instruction, a "Done" button. Auto-dismisses once calibration reads good for 3 s.
 
 ### 9.7 Motion
+
 | Element | Motion |
 |---|---|
 | Needle and dial | `withTiming` 120 ms linear, unwrapped angles, at most about 20 updates/s |
@@ -693,6 +682,7 @@ Changing units or "include closed" re-runs target selection immediately (no refe
 **Performance rules:** rotation computed on the UI thread from shared values; no heading `setState`; the dial SVG is static and only its container transform changes; distance and direction text update at most twice per second.
 
 ### 9.8 Haptics and sound
+
 | Event | Haptic | Sound |
 |---|---|---|
 | Enter alignment (within 5°) | `impactAsync(Light)` | `ping.mp3` (under 0.4 s, soft) |
@@ -705,6 +695,7 @@ Changing units or "include closed" re-runs target selection immediately (no refe
 - Only CC0 or properly licensed sounds (Kenney.nl, OpenGameArt, Freesound CC0). Record sources in `src/assets/sounds/CREDITS.md`.
 
 ### 9.9 Accessibility
+
 - Every interactive element has `accessibilityRole` and a clear label. Icon-only buttons are labeled ("Settings", "Back to compass").
 - **Compass for screen readers:** the dial is one element labeled "Compass. Nearest store: {name}, {distance} to the {direction word}. {direction hint}." It updates only on target change, direction-bucket change, or arrival. Use `AccessibilityInfo.announceForAccessibility` for target change and arrival only, never per heading tick.
 - A visible `DirectionHint` so the needle is never the only direction cue.
@@ -713,10 +704,12 @@ Changing units or "include closed" re-runs target selection immediately (no refe
 - Test with VoiceOver and TalkBack before release.
 
 ### 9.10 Copy deck and tone
+
 **Tone:** playful pirate treasure hunt. The joke is the hunt, not heavy drinking.
 **Avoid:** "chug", "binge", "get wasted", "get drunk", "cheap booze", "all night", and any copy implying large quantities or drinking while driving.
 
 **Hint line by distance** (first match):
+
 | Distance | Hint |
 |---|---|
 | 20 km or more | "Quite the voyage. Pack snacks." |
@@ -730,7 +723,9 @@ Changing units or "include closed" re-runs target selection immediately (no refe
 Keep all user-facing strings in `src/constants/copy.ts` (one object) for review and later translation.
 
 ### 9.11 Wireframes vs. this spec
+
 The three wireframes show the core look. Add these to the design canvas as you build:
+
 1. Gear icon in the compass header.
 2. `DirectionHint` line under the dial.
 3. Badge glyphs (●, ✕, ?) and the "Hours unknown" variant.
@@ -743,6 +738,7 @@ The three wireframes show the core look. Add these to the design canvas as you b
 ## 10. Platform Configuration
 
 ### 10.1 `app.json` (essentials)
+
 ```json
 {
   "expo": {
@@ -770,17 +766,20 @@ The three wireframes show the core look. Add these to the design canvas as you b
   }
 }
 ```
+
 - **No background location**, no "always" permission, no background modes.
 - Replace `com.yourname` with your own reverse-domain id before the first store build (hard to change later).
 - Reanimated's Babel plugin is set up by the Expo preset in current SDKs; confirm in the template's `babel.config.js`.
 
 ### 10.2 Brand assets
+
 - **Icon (1024 × 1024):** compass rose on parchment with a red X, no transparency (iOS).
 - **Android adaptive icon:** foreground compass rose inside the safe zone, background `#E3C98C`.
 - **Splash:** parchment background, centered compass rose.
 - Author as SVG first so it can be re-exported.
 
 ### 10.3 Device behavior notes
+
 - Heading is most reliable with the phone roughly flat; upright behavior varies by device. Test both and log quirks in the test report.
 - Call `activateKeepAwakeAsync` while the compass is focused, deactivate on blur.
 - Pause all subscriptions when the app is not active; on resume re-check permission, restart watchers, re-evaluate the re-query policy (7.6).
@@ -790,36 +789,42 @@ The three wireframes show the core look. Add these to the design canvas as you b
 ## 11. Safety, Legal, Privacy
 
 ### 11.1 Age gate and ratings
+
 - Self-attested gate on first launch (9.5.1); store `ageConfirmed` plus timestamp locally; no birthdate.
 - Legal drinking age differs (18, 19, 21), hence neutral copy.
 - Answer Apple and Google content questionnaires honestly; expect an adult rating. Apple's age-rating scheme has been changing, so use whatever the current questionnaire offers rather than assuming "17+".
 - Read the current **App Store Review Guidelines** (Safety section, incl. the alcohol clause) and **Google Play** restricted-content policy before submitting. Positioning: a store locator that doesn't sell alcohol and doesn't encourage excessive consumption.
 
 ### 11.2 Responsible use
+
 - "Please drink responsibly. Never drink and drive." on the Age Gate and in Settings.
 - Copy rules in 9.10.
 - Driving safeguard (8.3, 9.6): pause above about 15 km/h for 5 s; passenger override lasts 10 min; auto-resume when slow.
 
 ### 11.3 Privacy policy (host free on GitHub Pages)
+
 Must state:
-1. **Location use:** on-device, only while the app is open, to find stores and point the compass. No background location.
-2. **What leaves the device:** approximate coordinates inside queries to public Overpass servers (OpenStreetMap infrastructure). Those third-party servers see the device IP and the query.
-3. **What the developer collects:** nothing. No accounts, analytics, or ad identifiers. (If Sentry is added: crash reports only, no location or personal data.)
-4. **Local storage:** settings, age confirmation, recent-results cache. No location history. Uninstall removes it.
+
+1. **Location use:** only while the app is open, to find stores and point the compass. No background location.
+2. **What leaves the device:** location coordinates and search parameters go to the request service and Google Places. Describe the service operator, data handling and retention in the published policy.
+3. **What the developer collects:** no accounts, analytics, or ad identifiers. Document the request service's actual operational logs and retention before release. Avoid retaining coordinates. If Sentry is added, limit it to crash reports without location or personal data.
+4. **Local storage:** settings and age confirmation. Do not retain location history or Places responses. Place IDs may be stored where needed under Google terms.
 5. **Children:** for people of legal drinking age.
 6. **Contact:** an email address.
 7. **Changes:** "last updated" date.
 
-Then fill Apple's privacy "nutrition labels" and Google's Data Safety form to match (location: collected, used for app functionality, not linked to identity, not used for tracking).
+Then fill Apple's privacy "nutrition labels" and Google's Data Safety form based on the actual service and Google data handling. Verify whether location is linked to identity or used for tracking before submitting.
 
 ### 11.4 Attribution and licenses
-- **OSM (ODbL):** show "© OpenStreetMap contributors" in the app (footer and Settings, linking to https://www.openstreetmap.org/copyright) and in the store listing text.
+
+- **Google Maps:** display the Google Maps logo where possible with Places content, or the permitted text attribution when space is limited. Display applicable third-party attributions. Places data shown on a map must use a Google Map. Publish accessible Terms of Use and Privacy Policy. Follow https://developers.google.com/maps/documentation/places/web-service/policies.
 - **Fonts:** Pirata One and IM Fell English are open-licensed (SIL OFL); list them in the in-app licenses.
 - **Sounds, icons:** record source and license for each.
 - **npm packages:** generate a licenses list at build time and show it in Settings.
 
 ### 11.5 Data accuracy disclaimer
-Settings, under the store card ("Hours may be approximate"), and the store listing: "Locations and hours come from community-maintained map data and may be out of date. Always check before you travel."
+
+Settings, under the store card ("Hours may be approximate"), and the store listing: "Locations and hours come from Google Maps and may be out of date. Always check before you travel."
 
 ---
 
@@ -828,13 +833,16 @@ Settings, under the store card ("Hours may be approximate"), and the store listi
 ## 12. Implementation Phases
 
 ### Phase 0: Product definition and wireframes ✔ DONE
+
 Name liquorCompass, Pirate Treasure Map theme, MVP, rules, three wireframes, "not in v1" list (sections 1 and 2).
 
 ---
 
 ### Phase 1: Project setup and skeleton (1 to 2 days)
+
 **Goal:** a running app on a real phone with a clean foundation.
 **Tasks**
+
 1. Create the project and install dependencies (3.2).
 2. Configure strict TypeScript, `@/*` alias, ESLint, Prettier, Jest (`jest-expo` preset).
 3. `package.json` scripts: `"lint": "expo lint"`, `"typecheck": "tsc --noEmit"`, `"test": "jest"`.
@@ -851,8 +859,10 @@ Name liquorCompass, Pirate Treasure Map theme, MVP, rules, three wireframes, "no
 ---
 
 ### Phase 2: Location and heading engine (4 to 5 days)
+
 **Goal:** reliable live position and heading.
 **Tasks**
+
 1. Write and unit-test `geo.ts`, `angles.ts`, `smoothing.ts` (6.1 to 6.3) first, using the test vectors in 13.1.
 2. `useLocation` with the full permission state machine (9.5.2, 8.3). Handle denied, blocked, services off, and foreground re-check.
 3. `useHeading` with true/magnetic choice, throttle, smoothing, shared values, calibration flag (6.4).
@@ -865,29 +875,33 @@ Name liquorCompass, Pirate Treasure Map theme, MVP, rules, three wireframes, "no
 
 ---
 
-### Phase 3: Overpass data layer (3 to 5 days)
-**Goal:** real nearby stores, reliably and politely.
-**Tasks**
-1. `overpass.ts`: query builder, POST, timeout, endpoint rotation, cooldown, typed errors, cancellation (7.1, 7.2).
-2. `normalize.ts` with dedupe and exclusions (7.3). Unit-test with saved fixture JSON (node, way with center, missing name, missing coordinates, disused).
-3. `openingHours.ts` with the label rules (7.4). Unit-test (13.1).
-4. `cache.ts` with LRU and the coverage rule (7.5). Unit-test coverage edge cases.
-5. `selection.ts` with stickiness (6.5). Unit-test.
-6. `useNearestStore` with the re-query policy (7.6), progressive radius, one in-flight request, and the clock tick.
-7. Session store and offline detection (NetInfo).
-8. Extend the debug screen to log the target's name, distance, bearing, status, search radius, and cache state.
-**Deliverables:** debug output showing the real nearest store.
-**Done when:** it returns sensible stores in 3 or more cities (including a rural spot), survives a simulated Overpass failure (block the primary endpoint), works offline from cache, and never has two in-flight requests.
+### Phase 3: Google Places data layer
 
----
+**Goal:** find nearby eligible stores with bounded request usage.
+
+1. Implement the proposed request service and Places Nearby Search adapter using the fields and budget in section 7.
+2. Normalize places, discard permanently closed businesses, retain attributions and deduplicate by ID.
+3. Map current opening hours to open, closed and unknown labels. Test missing hours and transition times.
+4. Replace the Overpass cache with active session results. Implement offline and quota error states in accordance with section 7.5.
+5. Keep target stickiness and local distance and bearing calculations from section 6.5.
+6. Implement progressive search, bounded subdivisions, cancellation, refresh triggers and request counting in useNearestStore.
+7. Add session state and NetInfo connectivity handling.
+8. Extend debug readouts with target, distance, bearing, status, radius, request count and errors.
+9. Remove unused Overpass and OSM hours dependencies and update attribution and copy.
+10. Add the shared monthly allowance counter and stop requests before exceeding it. Test concurrent requests, retries, reset, unknown usage and the usage-limit screen.
+
+**Deliverables:** debug output showing the nearest eligible returned place and search completeness.
+**Done when:** compare results in three or more cities including a rural spot, verify hours and closed stores, exercise quota and network failures, confirm offline behavior, and verify no concurrent scans. Review request spend in a test run.
 
 ### Phase 4: Compass UI and screens (4 to 5 days)
+
 **Goal:** the real screens from the wireframes.
 **Tasks**
+
 1. `CompassDial` and `Needle` per 9.5.3 (SVG paths, two rotated layers, shared values, unwrapped angles).
 2. Compass screen layout, `DistanceReadout`, `DirectionHint`, `Badge`, store card, footer.
 3. The state machine (8.4) and every state in 9.6 (loading, no GPS, error, desert, offline, stale, low accuracy, calibration sheet).
-4. `MiniTreasureMap` and Store Details screen, Maps link, Share (9.5.4).
+4. `TreasureIllustration` and Store Details screen, Maps link, Share (9.5.4).
 5. Age Gate screen (9.5.1) and Settings screen (9.5.5).
 6. Units and distance formatting (6.7).
 7. Accessibility labels and announcements (9.9).
@@ -898,8 +912,10 @@ Name liquorCompass, Pirate Treasure Map theme, MVP, rules, three wireframes, "no
 ---
 
 ### Phase 5: The fun layer (3 to 5 days)
+
 **Goal:** delight, within the tone rules.
 **Tasks**
+
 1. Hint copy by distance and the "Dead ahead!" flash (9.10).
 2. Alignment detection with hysteresis and `useFeedback` (haptics and sound, 9.8).
 3. Source CC0 sounds; add `CREDITS.md`.
@@ -914,8 +930,10 @@ Name liquorCompass, Pirate Treasure Map theme, MVP, rules, three wireframes, "no
 ---
 
 ### Phase 6: Safety, legal, privacy (2 to 3 days)
+
 **Goal:** compliance at zero cost.
 **Tasks**
+
 1. Driving gate (`useSpeedGate`) and overlay with passenger override (8.3, 9.6). Test with spoofed speed.
 2. Responsible-use text in Settings and the Age Gate.
 3. Write and host the privacy policy (GitHub Pages) per 11.3; link it from Settings.
@@ -929,8 +947,10 @@ Name liquorCompass, Pirate Treasure Map theme, MVP, rules, three wireframes, "no
 ---
 
 ### Phase 7: Testing and hardening (4 to 6 days)
+
 **Goal:** catch real-world bugs.
 **Tasks**
+
 1. Reach the unit, integration, component, and E2E coverage in section 13.
 2. Field-test checklist (13.5) on at least 3 to 4 devices across both platforms.
 3. Performance and battery pass (13.6).
@@ -943,6 +963,7 @@ Name liquorCompass, Pirate Treasure Map theme, MVP, rules, three wireframes, "no
 ---
 
 ### Phase 8: Distribution and the unavoidable costs (2 to 4 days)
+
 **Goal:** get it into people's hands, paying only when it's worth it.
 **Stage A (free):** build an Android APK (14.3), attach it to a GitHub Release, share the link. For iOS without paying, only your own device via Xcode (needs a Mac, builds expire after 7 days).
 **Stage B (paid, optional):** Google Play ($25 one-time), then Apple ($99/year) only once there is real demand (14.4 to 14.6).
@@ -956,6 +977,7 @@ Name liquorCompass, Pirate Treasure Map theme, MVP, rules, three wireframes, "no
 ### 13.1 Unit tests (Jest, pure logic)
 
 **Geo** (tolerances in brackets):
+
 | Case | Expected |
 |---|---|
 | Same point | distance 0 |
@@ -967,43 +989,42 @@ Name liquorCompass, Pirate Treasure Map theme, MVP, rules, three wireframes, "no
 | Date line (0,179.5) to (0,−179.5) | about 111.19 km, bearing 90° |
 
 **Angles and smoothing:**
+
 - `shortestDelta(359, 1) = 2`; `shortestDelta(1, 359) = −2`; `shortestDelta(0, 180)` is ±180.
 - `nextUnwrapped` across 350 → 10 → 350 stays continuous (never jumps by ±340).
 - Smoother fed 359, 1, 359, 1, … converges near 0°, never near 180°.
 - `relativeAngle` stays in [0, 360).
 
 **Selection:**
+
 - Picks the nearest eligible store.
 - Excludes closed unless `includeClosed`; includes `unknown`.
 - Stickiness: a new store 10% closer does not switch; 20% closer but only 30 m closer does not switch; 20% and 60 m closer switches.
 - Current target that closes is dropped.
 - Empty list returns `null`.
 
-**Normalization:** node, way with `center`, missing name falls back through `name:en`/`brand`/`operator`/"Liquor store", address assembly, excluded `disused:shop`, dedupe of node plus way within 40 m, drop invalid coordinates.
+**Places normalization:** validate coordinates and IDs, remove permanently closed places, preserve attribution, deduplicate by ID and handle missing names, addresses and hours.
 
-**Opening hours** (fixed `now`, region `ca`):
-| Input | Check |
-|---|---|
-| `Mo-Sa 10:00-21:00; Su 12:00-18:00` | Wed 15:00 open, closes 21:00; Wed 22:00 closed, opens Thu 10:00 |
-| `24/7` | always open |
-| `Mo-Fr 09:00-02:00` | Sat 01:00 open (overnight) |
-| `off` | closed |
-| undefined | unknown |
-| `by appointment` or garbage | unknown (no throw) |
-| Open and closing in 45 min | label "Open · closes in 45 min" |
+**Opening hours:** test open, closed, missing hours, next transition, temporary closure and status becoming unknown after a transition.
 
 **Format:** metric and imperial boundary values (999 m, 1000 m, 9.95 km, 10 km; 0.09 mi, 0.1 mi), direction word buckets at each 22.5° edge.
 
-**Cache:** coverage rule true/false cases, TTL fresh/stale, LRU eviction at 6th entry, corrupt JSON discarded.
+**Data handling:** verify Places responses are not persisted, offline launch shows the offline state, and required attributions render.
+
+**Usage limit:** verify the last allowed request can proceed, the next is blocked before calling Google, concurrent reservations cannot exceed the cap, and the app shows the reset date. Test billing reconciliation and unavailable counter behavior.
 
 ### 13.2 Integration tests (mock `fetch`)
-Success, empty result, HTTP 429, 504, timeout, malformed JSON, first endpoint failing and second succeeding, all endpoints failing (typed error), progressive radius stopping at the first radius with an eligible store, only-closed stores expanding the radius, cancellation of an in-flight request by a newer one.
+
+Mock the request service for success, empty results, quota errors, timeout, malformed responses, cancellation, progressive radius, all-closed results, capped results requiring subdivision, budget exhaustion, and reconnection. Verify the field mask and request count.
 
 ### 13.3 Component tests (React Native Testing Library)
+
 Age gate accept and decline, `Badge` variants show text and glyph, each state-machine state renders the right copy, Settings toggles change store values, Details screen redirects when there is no target.
 
 ### 13.4 E2E (Maestro)
+
 Add an **E2E mode** (env flag, e.g. `EXPO_PUBLIC_E2E=1`) that injects a fixed location and fixture stores so flows are deterministic.
+
 ```yaml
 appId: com.yourname.liquorcompass
 ---
@@ -1021,9 +1042,11 @@ appId: com.yourname.liquorcompass
 - tapOn: "Settings"
 - assertVisible: "Captain's Quarters"
 ```
+
 Flows: happy path, age decline, permission denied then Open Settings visible, driving overlay (injected speed), offline banner (airplane mode).
 
 ### 13.5 Field-test checklist
+
 - [ ] At least 3 to 4 devices, both platforms, different ages and magnetometer quality.
 - [ ] Walk toward a known store: needle stays on it, distance decreases smoothly.
 - [ ] Cross north (heading 359 to 1): no spin.
@@ -1033,12 +1056,13 @@ Flows: happy path, age decline, permission denied then Open Settings visible, dr
 - [ ] Passenger in a car: driving overlay appears, passenger override works, auto-resume works.
 - [ ] Airplane mode: stale banner with last store.
 - [ ] Permission revoked mid-session: lands on the denied screen.
-- [ ] Spoofed locations: 3 or more cities, one rural, one with no stores within 75 km.
+- [ ] Spoofed locations: 3 or more cities, one rural, one with no returned stores within 50 km.
 - [ ] Background for 10 minutes, then resume: sensors restart, data refreshes.
 - [ ] Day and Night mode, 320 pt width, largest system font, Reduce Motion on, screen readers on.
 
 ### 13.6 Performance targets
-- Cold start to first compass frame under about 2 s (cached) on a mid-range device.
+
+- Measure cold start to first compass frame on a mid-range device and record Places response latency separately.
 - 10-minute session: acceptable battery drain (record before/after); sensors off in background.
 - No dropped frames while the needle rotates (UI-thread animation, no per-tick `setState`).
 - Memory flat over a 10-minute session (no leaking subscriptions).
@@ -1048,6 +1072,7 @@ Flows: happy path, age decline, permission denied then Open Settings visible, dr
 ## 14. CI/CD and Release
 
 ### 14.1 GitHub Actions (`.github/workflows/ci.yml`)
+
 ```yaml
 name: CI
 on: [push, pull_request]
@@ -1065,6 +1090,7 @@ jobs:
 ```
 
 ### 14.2 `eas.json`
+
 ```json
 {
   "cli": { "version": ">= 12.0.0", "appVersionSource": "remote" },
@@ -1077,31 +1103,37 @@ jobs:
 ```
 
 ### 14.3 Building
+
 ```bash
 npm i -g eas-cli && eas login && eas build:configure
 eas build -p android --profile preview            # cloud APK (free-tier queue limits apply)
 eas build -p android --profile preview --local    # local APK (needs JDK + Android SDK)
 ```
+
 Production Android uses an AAB for Play (`--profile production`). Local iOS builds require macOS.
 
 ### 14.4 Free distribution (Android)
+
 Create a GitHub Release, attach the APK, and share the link. Testers must allow installs from unknown sources. Bump `version` for each release.
 
 ### 14.5 Google Play (one-time $25)
+
 1. Create the developer account (new personal accounts may have extra closed-testing requirements; check current rules).
 2. Create the app, upload an AAB to internal, then closed testing.
 3. Complete the content rating, Data Safety form, target audience (adults), and privacy policy URL.
 4. Promote to production.
 
 ### 14.6 Apple ($99/year)
+
 1. Enroll in the Developer Program.
 2. `eas build -p ios --profile production`, `eas submit -p ios`.
 3. TestFlight beta, then App Store review. The age-rating questionnaire and privacy labels are the usual friction. Provide review notes explaining the age gate and that the app does not sell alcohol.
 
 ### 14.7 Store listing
+
 - **Name:** liquorCompass: Treasure Map
 - **Subtitle/short description:** "A pirate-treasure compass that points to the nearest liquor store."
-- **Description (draft):** "Ahoy! liquorCompass turns the hunt for your nearest liquor store into a treasure map adventure. A red needle points the way, with the distance and whether the store looks open. Day and night map themes. Map data © OpenStreetMap contributors; locations and hours may be out of date. For adults of legal drinking age. Please drink responsibly."
+- **Description (draft):** "Ahoy! liquorCompass turns the hunt for your nearest liquor store into a treasure map adventure. A red needle points the way, with the distance and whether the store looks open. Day and night map themes. Locations and hours from Google Maps may be out of date. For adults of legal drinking age. Please drink responsibly."
 - **Keywords:** compass, liquor, store finder, nearest, treasure map, pirate.
 - **Category:** Navigation or Lifestyle (pick whichever the store accepts).
 - **Screenshots:** compass (Day), compass close to arrival, details screen, Night mode. Check current required sizes.
@@ -1112,13 +1144,14 @@ Create a GitHub Release, attach the APK, and share the link. Testers must allow 
 ## 15. Risks and Edge-Case Catalog
 
 ### 15.1 Risks
+
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
 | Heading jitter or wrong direction on some devices | High | High | Vector smoothing, calibration flow, field-test 3 to 4 devices, magnetometer fallback only if needed |
 | Needle flips between near-equal stores | High | Medium | Stickiness (6.5), tested |
-| Overpass slow, rate-limited, or down | Medium | High | Caching, endpoint failover, small radii, one in-flight request, offline mode |
-| OSM missing stores or hours, especially rural | High | Medium | "Hours unknown" is eligible; progressive radius; accuracy disclaimers |
-| `opening_hours` library bundling or performance trouble | Medium | Medium | Isolated behind one function; swap or lazy-load |
+| Places unavailable, quota exceeded or costly | Medium | High | Bounded scans, request budgets, usage alerts, backoff and offline messaging |
+| Places missing stores or hours, especially rural | High | Medium | Unknown hours remain eligible, use progressive radius and disclose incomplete searches |
+| Changes to Places terms or prices | Medium | Medium | Review attribution, storage rules and usage costs before release |
 | Store rejection (alcohol category, age gate, privacy) | Medium | High | Neutral store-locator positioning, honest questionnaires, review notes, responsible-use text |
 | Expo Go lacks a needed native module | Low | Medium | Switch to a development build |
 | Battery drain | Medium | Medium | Balanced accuracy, throttling, sensors off in background, keep-awake only on the compass |
@@ -1126,6 +1159,7 @@ Create a GitHub Release, attach the APK, and share the link. Testers must allow 
 | Free-tier changes (EAS, Sentry, mirrors) | Medium | Low | Keep local-build path; Sentry optional; endpoints in config |
 
 ### 15.2 Edge cases (each needs a defined behavior)
+
 1. GPS jitter while standing still: distance interval of 10 m plus stickiness stops target flips.
 2. Store at the user's exact location: arrival state; avoid a divide-by-zero or undefined bearing (use the last bearing).
 3. Two stores with identical coordinates (mall): keep the first by id order; deterministic.
@@ -1136,69 +1170,74 @@ Create a GitHub Release, attach the APK, and share the link. Testers must allow 
 8. Mock or spoofed location (developer settings): works; no special handling.
 9. Permission revoked mid-session: subscription errors are caught; navigate to the denied screen.
 10. Location services off: separate copy from "denied".
-11. Airplane mode at launch with no cache: error state with "Try again".
+11. Airplane mode at launch: offline state with "Try again".
 12. App backgrounded 30+ minutes: on resume re-check permission, restart watchers, refetch if stale.
 13. Time zone and DST changes: compute status with the device's current time; recompute on resume.
 14. Phone locale 24-hour vs 12-hour: format hours accordingly.
-15. Very large distances (over 75 km): "desert" state, not a giant number.
+15. Completed search with no eligible results within 50 km: show the desert state. Incomplete searches show the search limited state.
 16. Polar regions or date line: haversine and bearing handle them; covered by tests.
-17. Corrupt or old cache and persisted settings: discard cache; run the settings migration.
+17. Corrupt persisted settings: run the settings migration. Discard session results on restart.
 18. Large font size: layouts scroll; nothing clips.
 19. Phone held vertically: heading may be unreliable; the calibration banner and docs cover it.
 20. Rapid screen focus changes: subscriptions are idempotent, with no duplicates.
-21. Wrong country's public-holiday rules: `region` is passed; if unresolved, treat as unknown.
-22. Overpass returns elements with partial tags or `center` missing: drop quietly, log in dev only.
+21. Missing or ambiguous Google hours: show Hours unknown.
+22. Places returns an incomplete place: drop entries missing coordinates or ID and keep missing hours unknown.
 
 ---
 
 ## 16. Timeline, Definition of Done, v2 Backlog
 
 ### 16.1 Timeline (solo, part-time)
+
 | Phase | Rough time |
 |---|---|
 | 0: Definition and wireframes | done |
 | 1: Setup | 1 to 2 days |
 | 2: Location and heading | 4 to 5 days |
-| 3: Overpass data layer | 3 to 5 days |
+| 3: Google Places data layer | 3 to 5 days |
 | 4: Compass UI and screens | 4 to 5 days |
 | 5: Fun layer | 3 to 5 days |
 | 6: Safety, legal, privacy | 2 to 3 days |
 | 7: Testing and hardening | 4 to 6 days |
 | 8: Distribution | 2 to 4 days (plus store review if paying) |
 
-About **5 to 8 weeks** part-time. Biggest risks: heading smoothing (Phase 2) and Overpass reliability plus target stability (Phase 3).
+About **5 to 8 weeks** part-time. Biggest risks: heading smoothing (Phase 2) and Places coverage, cost and target stability (Phase 3).
 
 ### 16.2 Definition of Done for v1
+
 - [ ] All 8 MVP items in 1.1 work on iOS and Android devices.
 - [ ] All 10 compass states in 8.4 and all rows in 9.6 verified.
 - [ ] Unit, integration, component, and E2E tests pass in CI.
 - [ ] Field checklist 13.5 fully ticked.
 - [ ] Both themes, 320 pt width, large text, Reduce Motion, VoiceOver, and TalkBack verified.
 - [ ] Privacy policy live; attribution and disclaimers visible in-app.
-- [ ] No API keys, no location history stored, no analytics.
+- [ ] No location history stored, no analytics; review Google data handling and billing.
 - [ ] A 5 to 10 person beta ran a week with no crash-level bugs.
 - [ ] APK released on GitHub.
 
 ### 16.3 v2 backlog
-Walking ETA, other categories (coffee, pizza, pharmacy), favorites, AR camera view, home-screen widget, Watch app, friends sharing a meeting point, more map themes (Retro Radar, Neon Arcade), localization (using `copy.ts`), optional lightweight backend if Overpass limits bite, optional anonymous analytics (opt-in).
+
+Walking ETA, other categories (coffee, pizza, pharmacy), favorites, AR camera view, home-screen widget, Watch app, friends sharing a meeting point, more map themes (Retro Radar, Neon Arcade), localization (using `copy.ts`), optional anonymous analytics (opt-in).
 
 ---
 
 ## 17. Appendices
 
 ### A. Decision log
+
 | Decision | Choice | Reason |
 |---|---|---|
-| Backend | None | Overpass needs no key; saves cost and ops |
-| Data | OSM/Overpass | Free, no billing account |
+| Request service | Proposed small service | Central usage monitoring and request budget; hosting adds cost |
+| Data | Google Places (New) | Nearby Search with distance ranking and opening hours; billing required |
 | Storage | AsyncStorage | Works in Expo Go; MMKV later if needed |
 | Needle model | Two layers, dial rotates by `-heading`, needle by `bearing - heading` | Keeps the dial tied to real-world north |
-| Unknown hours | Eligible, labeled | OSM hours are often missing; never wrongly "closed" |
+| Unknown hours | Eligible, labeled | Hours can be missing; keep unknown places eligible |
 | Mini map | Decorative SVG | No tiles, no network, no licensing issues |
 | Analytics | None in v1 | Simplest honest privacy story |
 | Age gate | Neutral, self-attested | Legal age varies; no birthdate collected |
 
 ### B. First-day checklist
+
 1. Run the commands in 3.2; confirm the app opens in Expo Go.
 2. Set up the folders, TypeScript strictness, ESLint, Prettier, Jest.
 3. Push to GitHub with CI green.
@@ -1206,4 +1245,5 @@ Walking ETA, other categories (coffee, pizza, pharmacy), favorites, AR camera vi
 5. Write `geo.ts` and its tests using the vectors in 13.1.
 
 ### C. Where the pieces are specified
+
 Algorithms: 6. Data: 7. State: 8. Screens and states: 9. Tests: 13. Release: 14.

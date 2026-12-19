@@ -104,7 +104,8 @@ function DebugCompassScreen() {
         <ScreenTitle size="h2">Nearest store search</ScreenTitle>
         <BodyText>Fetch state: {nearest.fetchState}</BodyText>
         <BodyText>Search radius: {nearest.searchRadius ? `${nearest.searchRadius / 1_000} km` : '—'}</BodyText>
-        <BodyText>Cache: {nearest.isStale ? 'stale' : nearest.target ? 'fresh' : 'none'}</BodyText>
+        <BodyText>Session: {nearest.isStale ? 'updating or partial' : nearest.target ? 'current' : 'none'}</BodyText>
+        <BodyText>Requests this scan: {nearest.requestCount}</BodyText>
         <BodyText>Network: {nearest.isOffline ? 'offline' : 'online'}</BodyText>
         <BodyText>Target: {nearest.target?.store.name ?? 'none'}</BodyText>
         <BodyText>Distance: {nearest.target ? `${Math.round(nearest.target.distance)} m` : '—'}</BodyText>

@@ -41,8 +41,8 @@ export default function SettingsScreen() {
     <BodyText>Responsible drinking</BodyText>
     <BodyText>Please drink responsibly. Never drink and drive.</BodyText>
     <BodyText>Data and accuracy</BodyText>
-    <BodyText>Locations and hours come from OpenStreetMap, a community-maintained map. They may be out of date.</BodyText>
-    <BodyText style={{ color: colors.inkMuted }}>© OpenStreetMap contributors</BodyText>
+    <BodyText>Locations and hours come from Google Maps and may be out of date.</BodyText>
+    <BodyText style={{ color: colors.inkMuted }}>Google Maps</BodyText>
     <BodyText style={{ color: colors.inkMuted }}>Version 1.0.0</BodyText>
   </ParchmentScreen>;
 }

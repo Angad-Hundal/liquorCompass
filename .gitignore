@@ -3,6 +3,10 @@ node_modules/
 dist/
 web-build/
 coverage/
+server/.usage/
+.env
+.env.*
+!.env.example
 *.log
 .DS_Store
 
