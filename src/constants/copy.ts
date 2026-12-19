@@ -13,7 +13,7 @@ export const COPY = {
   location: {
     checking: 'Checking yer location settings…',
     permissionTitle: 'Chart yer position',
-    permissionBody: 'liquorCompass uses yer location, only while the app is open, to point to the nearest store. We don’t save it. Store searches go to OpenStreetMap’s public servers.',
+    permissionBody: 'liquorCompass uses yer location, only while the app is open, to point to the nearest store. Store searches send coordinates to our request service and Google Places.',
     allow: 'Allow location',
     notNow: 'Not now',
     deniedTitle: 'Without yer location, the map be blank',
@@ -29,7 +29,7 @@ export const COPY = {
     noFix: 'Can’t find ye on the map. Step outside or check Location settings.',
     waitingForFix: 'Waiting for a GPS fix…',
     positionReady: 'Yer position is charted.',
-    compassPlaceholder: 'The live compass and nearby store search arrive in later stages.',
+    compassPlaceholder: 'Nearest-store direction will appear here.',
     headingReady: 'ready',
     headingWaiting: 'waiting',
     debug: {

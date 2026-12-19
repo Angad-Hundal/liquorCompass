@@ -52,7 +52,11 @@ if [[ -n "$PORT_PIDS" ]]; then
 fi
 
 SERVER_PID=""
+PLACES_PID=""
 cleanup() {
+  if [[ -n "$PLACES_PID" ]] && kill -0 "$PLACES_PID" 2>/dev/null; then
+    kill -TERM "$PLACES_PID" 2>/dev/null || true
+  fi
   if [[ -n "$SERVER_PID" && -f "$PID_FILE" && "$(cat "$PID_FILE")" == "$SERVER_PID" ]]; then
     rm -f "$PID_FILE"
   fi
@@ -61,10 +65,36 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-printf 'Starting liquorCompass with Expo Go on port %s.\n' "$EXPO_PORT"
+# This Wi-Fi isolates clients (open network, 10.0.0.0/8, gateway proxy-ARP), so a
+# phone cannot open the LAN address Expo prints. A tunnel is reachable from Expo Go.
+# On a private network where devices can reach each other: EXPO_HOST=lan ./start.sh
+EXPO_HOST="${EXPO_HOST:-tunnel}"
+case "$EXPO_HOST" in
+  tunnel) HOST_ARGS=(--tunnel) ;;
+  lan) HOST_ARGS=(--lan) ;;
+  localhost) HOST_ARGS=(--localhost) ;;
+  *)
+    printf 'EXPO_HOST must be tunnel, lan, or localhost.\n' >&2
+    exit 1
+    ;;
+esac
+
+printf 'Starting liquorCompass with Expo Go on port %s (%s).\n' "$EXPO_PORT" "$EXPO_HOST"
+if [[ "$EXPO_HOST" == "tunnel" ]]; then
+  printf 'Phone traffic goes through an Expo tunnel because this network blocks device-to-device connections.\n'
+fi
 printf 'Keep this terminal open to see the QR code and Metro output. Press Ctrl+C or run ./stop.sh to stop.\n\n'
 
-"$EXPO_CLI" start --lan --port "$EXPO_PORT" "$@" &
+cd "$PROJECT_ROOT"
+node --env-file="$PROJECT_ROOT/.env" server/places.mjs &
+PLACES_PID=$!
+sleep 0.3
+if ! kill -0 "$PLACES_PID" 2>/dev/null; then
+  printf 'The Places service could not start. Check the output above.\n' >&2
+  exit 1
+fi
+
+"$EXPO_CLI" start "${HOST_ARGS[@]}" --port "$EXPO_PORT" "$@" &
 SERVER_PID=$!
 printf '%s\n' "$SERVER_PID" > "$PID_FILE"
 wait "$SERVER_PID"
