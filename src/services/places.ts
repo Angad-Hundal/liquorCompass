@@ -1,5 +1,5 @@
 import { PLACES_TIMEOUT_MS } from '@/constants/config';
-import * as Linking from 'expo-linking';
+import Constants from 'expo-constants';
 import type { LatLng, PlacesErrorCode, PlacesFailure, Store } from '@/utils/types';
 
 interface GooglePlace {
@@ -33,11 +33,15 @@ export function normalizePlaces(places: GooglePlace[], observedAt = Date.now()):
   }
   return stores;
 }
+function developmentPlacesUrl() {
+  const hostUri = Constants.expoGoConfig?.debuggerHost ?? Constants.expoConfig?.hostUri;
+  if (!hostUri) return 'http://127.0.0.1:3001';
+  const hostname = hostUri.replace(/:\d+$/, '');
+  const secure = hostname.endsWith('.exp.direct') || hostname.endsWith('.exp.host') || hostname.endsWith('.on.expo.app');
+  return `${secure ? 'https' : 'http'}://${hostUri}`;
+}
 export async function fetchNearby(point: LatLng, radius: number, signal: AbortSignal): Promise<{ stores: Store[]; count: number }> {
-  let developmentUrl = 'http://localhost:3001';
-  if (__DEV__) {
-    try { developmentUrl = 'http://' + new URL(Linking.createURL('/')).hostname + ':3001'; } catch { /* Use localhost when no development host is available. */ }
-  }
+  const developmentUrl = __DEV__ ? developmentPlacesUrl() : 'http://127.0.0.1:3001';
   const base = (process.env.EXPO_PUBLIC_PLACES_SERVICE_URL || developmentUrl).replace(/\/$/, '');
   const controller = new AbortController();
   const abort = () => controller.abort();
