@@ -6,3868 +6,3608 @@ export interface ThirdPartyLicense {
 
 export const THIRD_PARTY_LICENSES: readonly ThirdPartyLicense[] = [
   {
+    "name": "2g",
+    "version": "1.0.1",
+    "license": "MIT"
+  },
+  {
     "name": "@babel/code-frame",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/compat-data",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/core",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/generator",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-annotate-as-pure",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-compilation-targets",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-create-class-features-plugin",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-create-regexp-features-plugin",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-define-polyfill-provider",
     "version": "0.6.8",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-globals",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-member-expression-to-functions",
     "version": "7.29.18",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-module-imports",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-module-transforms",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-optimise-call-expression",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-plugin-utils",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-remap-async-to-generator",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-replace-supers",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-skip-transparent-expression-wrappers",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-string-parser",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-validator-identifier",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-validator-option",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helper-wrap-function",
     "version": "7.29.18",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/helpers",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/parser",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-proposal-decorators",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-proposal-export-default-from",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-async-generators",
     "version": "7.8.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-bigint",
     "version": "7.8.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-class-properties",
     "version": "7.12.13",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-class-static-block",
     "version": "7.14.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-decorators",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-dynamic-import",
     "version": "7.8.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-export-default-from",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-flow",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-import-attributes",
     "version": "7.29.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-import-meta",
     "version": "7.10.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-json-strings",
     "version": "7.8.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-jsx",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-logical-assignment-operators",
     "version": "7.10.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-nullish-coalescing-operator",
     "version": "7.8.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-numeric-separator",
     "version": "7.10.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-object-rest-spread",
     "version": "7.8.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-optional-catch-binding",
     "version": "7.8.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-optional-chaining",
     "version": "7.8.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-private-property-in-object",
     "version": "7.14.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-top-level-await",
     "version": "7.14.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-syntax-typescript",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-arrow-functions",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-async-generator-functions",
     "version": "7.29.18",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-async-to-generator",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-block-scoping",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-class-properties",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-class-static-block",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-classes",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-destructuring",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-export-namespace-from",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-flow-strip-types",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-for-of",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-logical-assignment-operators",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-modules-commonjs",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-named-capturing-groups-regex",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-nullish-coalescing-operator",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-object-rest-spread",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-optional-catch-binding",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-optional-chaining",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-parameters",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-private-methods",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-private-property-in-object",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-react-display-name",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-react-jsx-development",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-react-jsx-self",
     "version": "7.29.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-react-jsx-source",
     "version": "7.29.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-react-jsx",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-react-pure-annotations",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-regenerator",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-runtime",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-shorthand-properties",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-template-literals",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-typescript",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/plugin-transform-unicode-regex",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/preset-typescript",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/runtime",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/template",
     "version": "7.29.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/traverse",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@babel/types",
     "version": "7.29.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@bcoe/v8-coverage",
     "version": "0.2.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo-google-fonts/im-fell-english",
     "version": "0.4.0",
-    "license": "See package"
+    "license": "MIT AND OFL-1.1"
   },
   {
     "name": "@expo-google-fonts/pirata-one",
     "version": "0.2.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/cli",
     "version": "58.1.26",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/code-signing-certificates",
     "version": "0.0.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/config-plugins",
     "version": "58.0.14",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/config-types",
     "version": "58.0.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/config",
     "version": "58.0.13",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/devcert",
     "version": "1.2.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/devtools",
     "version": "58.0.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/dom-webview",
     "version": "58.0.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/env",
     "version": "2.6.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/fingerprint",
     "version": "0.22.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/image-utils",
     "version": "0.12.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/inline-modules",
     "version": "0.2.11",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/json-file",
     "version": "11.2.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/local-build-cache-provider",
     "version": "58.0.13",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/log-box-utils",
     "version": "58.0.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/log-box",
     "version": "58.0.16",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/metro-config",
     "version": "58.0.28",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/metro-file-map",
     "version": "58.0.10",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/metro-runtime",
     "version": "58.0.19",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/metro",
     "version": "58.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/modules-macros-linux-arm64",
-    "version": "unknown",
-    "license": "See package"
+    "version": "0.33.0",
+    "license": "MIT"
   },
   {
     "name": "@expo/modules-macros-linux-x64",
-    "version": "unknown",
-    "license": "See package"
+    "version": "0.33.0",
+    "license": "MIT"
   },
   {
     "name": "@expo/modules-macros-win32-arm64",
-    "version": "unknown",
-    "license": "See package"
+    "version": "0.33.0",
+    "license": "MIT"
   },
   {
     "name": "@expo/modules-macros-win32-x64",
-    "version": "unknown",
-    "license": "See package"
+    "version": "0.33.0",
+    "license": "MIT"
   },
   {
     "name": "@expo/osascript",
     "version": "2.8.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/package-manager",
     "version": "1.14.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/platforms",
     "version": "58.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/plist",
     "version": "0.10.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/prebuild-config",
     "version": "58.0.21",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/require-utils",
     "version": "58.0.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/router-server",
     "version": "58.0.28",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/schema-utils",
     "version": "58.0.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/sdk-runtime-versions",
     "version": "1.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/spawn-async",
     "version": "1.8.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/sudo-prompt",
     "version": "9.3.2",
-    "license": "See package"
-  },
-  {
-    "name": "@expo/ui",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/ws-tunnel",
     "version": "2.1.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@expo/xcpretty",
     "version": "4.4.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@isaacs/cliui",
     "version": "8.0.2",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "@isaacs/ttlcache",
     "version": "1.4.1",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "@istanbuljs/load-nyc-config",
     "version": "1.1.0",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "@istanbuljs/schema",
     "version": "0.1.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/console",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/core",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/diff-sequences",
     "version": "30.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/environment",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/expect-utils",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/expect",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/fake-timers",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/get-type",
     "version": "30.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/globals",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/pattern",
     "version": "30.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/react-is-18",
     "version": "18.3.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/react-is-19",
     "version": "19.3.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/reporters",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/schemas",
     "version": "29.6.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/schemas",
     "version": "30.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/snapshot-utils",
     "version": "30.5.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/source-map",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/test-result",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/test-sequencer",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/transform",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/types",
     "version": "29.6.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jest/types",
     "version": "30.5.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jridgewell/gen-mapping",
     "version": "0.3.13",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jridgewell/remapping",
     "version": "2.3.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jridgewell/resolve-uri",
     "version": "3.1.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jridgewell/source-map",
     "version": "0.3.11",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jridgewell/sourcemap-codec",
     "version": "1.6.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@jridgewell/trace-mapping",
     "version": "0.3.31",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@noxcturnal/noxcturnal-darwin-arm64",
     "version": "0.2.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@noxcturnal/noxcturnal-darwin-x64",
-    "version": "unknown",
-    "license": "See package"
+    "version": "0.2.3",
+    "license": "MIT"
   },
   {
     "name": "@noxcturnal/noxcturnal-linux-arm64-gnu",
-    "version": "unknown",
-    "license": "See package"
+    "version": "0.2.3",
+    "license": "MIT"
   },
   {
     "name": "@noxcturnal/noxcturnal-linux-arm64-musl",
-    "version": "unknown",
-    "license": "See package"
+    "version": "0.2.3",
+    "license": "MIT"
   },
   {
     "name": "@noxcturnal/noxcturnal-linux-x64-gnu",
-    "version": "unknown",
-    "license": "See package"
+    "version": "0.2.3",
+    "license": "MIT"
   },
   {
     "name": "@noxcturnal/noxcturnal-linux-x64-musl",
-    "version": "unknown",
-    "license": "See package"
+    "version": "0.2.3",
+    "license": "MIT"
   },
   {
     "name": "@noxcturnal/noxcturnal-win32-arm64-msvc",
-    "version": "unknown",
-    "license": "See package"
+    "version": "0.2.3",
+    "license": "MIT"
   },
   {
     "name": "@noxcturnal/noxcturnal-win32-x64-msvc",
-    "version": "unknown",
-    "license": "See package"
+    "version": "0.2.3",
+    "license": "MIT"
   },
   {
     "name": "@oxc-project/types",
     "version": "0.154.0",
-    "license": "See package"
-  },
-  {
-    "name": "@parcel/watcher-android-arm64",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@parcel/watcher-darwin-arm64",
-    "version": "2.6.0",
-    "license": "See package"
-  },
-  {
-    "name": "@parcel/watcher-darwin-x64",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@parcel/watcher-freebsd-x64",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@parcel/watcher-linux-arm-glibc",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@parcel/watcher-linux-arm-musl",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@parcel/watcher-linux-arm64-glibc",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@parcel/watcher-linux-arm64-musl",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@parcel/watcher-linux-x64-glibc",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@parcel/watcher-linux-x64-musl",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@parcel/watcher-win32-arm64",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@parcel/watcher-win32-x64",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@parcel/watcher",
     "version": "2.6.0",
-    "license": "See package"
-  },
-  {
-    "name": "@pkgjs/parseargs",
-    "version": "0.11.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@pkgr/core",
     "version": "0.3.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-collection",
     "version": "1.2.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-compose-refs",
     "version": "1.1.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-compose-refs",
     "version": "1.1.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-context",
     "version": "1.3.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-direction",
     "version": "1.2.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-id",
     "version": "1.1.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-presence",
     "version": "1.1.15",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-primitive",
     "version": "2.2.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-roving-focus",
     "version": "1.2.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-slot",
     "version": "1.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-slot",
     "version": "1.5.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-tabs",
     "version": "1.2.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-use-callback-ref",
     "version": "1.1.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-use-controllable-state",
     "version": "1.3.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-use-effect-event",
     "version": "0.0.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-use-is-hydrated",
     "version": "0.1.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/react-use-layout-effect",
     "version": "1.1.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@radix-ui/utils",
     "version": "0.0.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native-async-storage/async-storage",
     "version": "2.2.0",
-    "license": "See package"
-  },
-  {
-    "name": "@react-native-community/cli",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native-community/netinfo",
     "version": "12.0.1",
-    "license": "See package"
-  },
-  {
-    "name": "@react-native-masked-view/masked-view",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/asset-utils",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/babel-plugin-codegen",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/babel-preset",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/codegen",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/community-cli-plugin",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/debugger-frontend",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "@react-native/debugger-shell",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/dev-middleware",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/gradle-plugin",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/js-polyfills",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/metro-babel-transformer",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/metro-config",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/normalize-colors",
     "version": "0.88.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/normalize-colors",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@react-native/virtualized-lists",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@sinclair/typebox",
     "version": "0.27.12",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@sinclair/typebox",
     "version": "0.34.52",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@sinonjs/commons",
     "version": "3.0.1",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "@sinonjs/fake-timers",
     "version": "15.5.0",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "@testing-library/react-native",
     "version": "14.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/babel__core",
     "version": "7.20.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/babel__generator",
     "version": "7.27.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/babel__template",
     "version": "7.4.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/babel__traverse",
     "version": "7.28.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/connect",
     "version": "3.4.38",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/istanbul-lib-coverage",
     "version": "2.0.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/istanbul-lib-report",
     "version": "3.0.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/istanbul-reports",
     "version": "3.0.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/node",
     "version": "26.6.12",
-    "license": "See package"
-  },
-  {
-    "name": "@types/react-dom",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/react-reconciler",
     "version": "0.34.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/react-test-renderer",
     "version": "19.3.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/react",
     "version": "19.3.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/source-map",
     "version": "0.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/stack-utils",
     "version": "2.0.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/ws",
     "version": "7.4.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/yargs-parser",
     "version": "21.0.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@types/yargs",
     "version": "17.0.35",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@ungap/structured-clone",
     "version": "1.4.0",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-android-arm-eabi",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-android-arm64",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-darwin-arm64",
-    "version": "1.13.0",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-darwin-x64",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-freebsd-x64",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-linux-arm-gnueabihf",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-linux-arm-musleabihf",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-linux-arm64-gnu",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-linux-arm64-musl",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-linux-loong64-gnu",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-linux-loong64-musl",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-linux-ppc64-gnu",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-linux-riscv64-gnu",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-linux-riscv64-musl",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-linux-s390x-gnu",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-linux-x64-gnu",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-linux-x64-musl",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-openharmony-arm64",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-win32-arm64-msvc",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-win32-ia32-msvc",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "@unrs/resolver-binding-win32-x64-msvc",
-    "version": "unknown",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "@xmldom/xmldom",
     "version": "0.8.15",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "@xmldom/xmldom",
     "version": "0.9.12",
-    "license": "See package"
-  },
-  {
-    "name": "2g",
-    "version": "1.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "accepts",
     "version": "1.3.9",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "accepts",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "acorn",
     "version": "8.19.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "agent-base",
     "version": "7.1.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "agent-cli-detector",
     "version": "0.1.8",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "anser",
     "version": "1.4.10",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ansi-escapes",
     "version": "4.3.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ansi-regex",
     "version": "4.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ansi-regex",
     "version": "5.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ansi-regex",
     "version": "6.6.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ansi-styles",
     "version": "3.2.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ansi-styles",
     "version": "4.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ansi-styles",
     "version": "5.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ansi-styles",
     "version": "6.2.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "anymatch",
     "version": "3.1.3",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "arg",
     "version": "5.0.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "argparse",
     "version": "1.0.10",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "argparse",
     "version": "2.0.1",
-    "license": "See package"
+    "license": "Python-2.0"
   },
   {
     "name": "asap",
     "version": "2.0.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "babel-jest",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "babel-plugin-istanbul",
     "version": "8.0.0",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "babel-plugin-jest-hoist",
     "version": "30.5.0",
-    "license": "See package"
-  },
-  {
-    "name": "babel-plugin-macros",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "babel-plugin-polyfill-corejs2",
     "version": "0.4.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "babel-plugin-polyfill-corejs3",
     "version": "0.13.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "babel-plugin-polyfill-regenerator",
     "version": "0.6.8",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "babel-plugin-react-compiler",
     "version": "1.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "babel-plugin-react-native-web",
     "version": "0.21.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "babel-plugin-transform-flow-enums",
     "version": "0.0.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "babel-preset-current-node-syntax",
     "version": "1.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "babel-preset-expo",
     "version": "58.0.31",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "babel-preset-jest",
     "version": "30.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "balanced-match",
     "version": "1.0.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "balanced-match",
     "version": "4.0.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "base64-js",
     "version": "1.5.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "baseline-browser-mapping",
     "version": "2.11.45",
-    "license": "See package"
+    "license": "Apache-2.0"
   },
   {
     "name": "big-integer",
     "version": "1.6.52",
-    "license": "See package"
+    "license": "Unlicense"
   },
   {
     "name": "boolbase",
     "version": "1.0.0",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "bplist-creator",
     "version": "0.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "bplist-parser",
     "version": "0.3.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "brace-expansion",
     "version": "2.1.8",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "brace-expansion",
     "version": "5.1.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "browserslist",
     "version": "4.29.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "bser",
     "version": "2.1.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "buffer-from",
     "version": "1.1.2",
-    "license": "See package"
-  },
-  {
-    "name": "bufferutil",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "bytes",
     "version": "3.1.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "callsites",
     "version": "3.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "camelcase",
     "version": "5.3.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "camelcase",
     "version": "6.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "caniuse-lite",
     "version": "1.0.30001835",
-    "license": "See package"
+    "license": "CC-BY-4.0"
   },
   {
     "name": "chalk",
     "version": "2.4.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "chalk",
     "version": "4.1.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "char-regex",
     "version": "1.0.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ci-info",
     "version": "3.9.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ci-info",
     "version": "4.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "cjs-module-lexer",
     "version": "2.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "cli-cursor",
     "version": "2.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "cli-spinners",
     "version": "2.9.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "client-only",
     "version": "0.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "cliui",
     "version": "8.0.1",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "clone",
     "version": "1.0.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "co",
     "version": "4.6.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "collect-v8-coverage",
     "version": "1.0.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "color-convert",
     "version": "1.9.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "color-convert",
     "version": "2.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "color-name",
     "version": "1.1.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "color-name",
     "version": "1.1.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "commander",
     "version": "12.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "commander",
     "version": "2.20.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "commander",
     "version": "7.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "compressible",
     "version": "2.0.18",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "compression",
     "version": "1.8.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "connect",
     "version": "3.7.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "content-type",
     "version": "2.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "convert-source-map",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "core-js-compat",
     "version": "3.51.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "cross-spawn",
     "version": "7.1.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "css-select",
     "version": "5.2.2",
-    "license": "See package"
+    "license": "BSD-2-Clause"
   },
   {
     "name": "css-tree",
     "version": "1.1.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "css-what",
     "version": "6.2.2",
-    "license": "See package"
+    "license": "BSD-2-Clause"
   },
   {
     "name": "csstype",
     "version": "3.2.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "debug",
     "version": "2.6.9",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "debug",
     "version": "3.2.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "debug",
     "version": "4.4.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "dedent",
     "version": "1.7.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "deepmerge",
     "version": "4.3.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "defaults",
     "version": "1.0.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "define-lazy-prop",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "depd",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "destroy",
     "version": "1.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "detect-libc",
     "version": "2.1.2",
-    "license": "See package"
+    "license": "Apache-2.0"
   },
   {
     "name": "detect-newline",
     "version": "3.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "dnssd-advertise",
     "version": "1.1.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "dom-serializer",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "domelementtype",
     "version": "2.3.0",
-    "license": "See package"
+    "license": "BSD-2-Clause"
   },
   {
     "name": "domhandler",
     "version": "5.0.3",
-    "license": "See package"
+    "license": "BSD-2-Clause"
   },
   {
     "name": "domutils",
     "version": "3.2.2",
-    "license": "See package"
+    "license": "BSD-2-Clause"
   },
   {
     "name": "eastasianwidth",
     "version": "0.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ee-first",
     "version": "1.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "electron-to-chromium",
     "version": "1.5.512",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "emittery",
     "version": "0.13.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "emoji-regex",
     "version": "8.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "emoji-regex",
     "version": "9.2.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "encodeurl",
     "version": "1.0.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "encodeurl",
     "version": "2.0.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "entities",
     "version": "4.5.0",
-    "license": "See package"
+    "license": "BSD-2-Clause"
   },
   {
     "name": "error-ex",
     "version": "1.3.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "error-stack-parser",
     "version": "2.1.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "es-errors",
     "version": "1.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "es-module-lexer",
     "version": "2.3.2",
-    "license": "See package"
-  },
-  {
-    "name": "esbuild-register",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "escalade",
     "version": "3.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "escape-html",
     "version": "1.0.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "escape-string-regexp",
     "version": "1.0.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "escape-string-regexp",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "esprima",
     "version": "4.0.1",
-    "license": "See package"
+    "license": "BSD-2-Clause"
   },
   {
     "name": "etag",
     "version": "1.8.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "execa",
     "version": "5.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "exit-x",
     "version": "0.2.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expect",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-asset",
     "version": "58.0.21",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-audio",
     "version": "58.0.12",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-constants",
     "version": "58.0.16",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-file-system",
     "version": "58.0.18",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-font",
     "version": "58.0.12",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-glass-effect",
     "version": "58.0.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-haptics",
     "version": "58.0.8",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-keep-awake",
     "version": "58.0.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-linking",
     "version": "58.0.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-localization",
     "version": "58.0.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-location",
     "version": "58.0.24",
-    "license": "See package"
-  },
-  {
-    "name": "expo-mcp",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-modules-autolinking",
     "version": "58.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-modules-cli",
     "version": "0.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-modules-core",
     "version": "58.2.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-modules-jsi",
     "version": "58.0.24",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-modules-macros",
     "version": "0.33.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-router",
     "version": "58.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-sensors",
     "version": "58.0.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-server",
     "version": "58.1.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-splash-screen",
     "version": "58.0.15",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-status-bar",
     "version": "58.0.6",
-    "license": "See package"
-  },
-  {
-    "name": "expo-symbols",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo-system-ui",
     "version": "58.0.7",
-    "license": "See package"
-  },
-  {
-    "name": "expo-task-manager",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "expo-widgets",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "expo",
     "version": "58.1.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "exponential-backoff",
     "version": "3.1.3",
-    "license": "See package"
+    "license": "Apache-2.0"
   },
   {
     "name": "fast-json-stable-stringify",
     "version": "2.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "fb-dotslash",
     "version": "0.5.8",
-    "license": "See package"
+    "license": "(MIT OR Apache-2.0)"
   },
   {
     "name": "fb-watchman",
     "version": "2.0.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "fdir",
     "version": "6.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "fetch-nodeshim",
     "version": "0.4.12",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "finalhandler",
     "version": "1.1.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "find-up",
     "version": "4.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "flow-enums-runtime",
     "version": "0.0.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "flow-estree",
     "version": "0.327.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "flow-estree",
     "version": "0.336.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "flow-estree",
     "version": "0.340.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "flow-parser",
     "version": "0.327.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "flow-parser",
     "version": "0.336.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "flow-parser",
     "version": "0.340.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "foreground-child",
     "version": "3.3.1",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "fresh",
     "version": "0.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "function-bind",
     "version": "1.1.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "gensync",
     "version": "1.0.0-beta.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "get-caller-file",
     "version": "2.0.5",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "get-package-type",
     "version": "0.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "get-stream",
     "version": "6.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "glob",
     "version": "10.5.0",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "glob",
     "version": "13.0.7",
-    "license": "See package"
+    "license": "BlueOak-1.0.0"
   },
   {
     "name": "graceful-fs",
     "version": "4.2.12",
-    "license": "See package"
+    "license": "BlueOak-1.0.0"
   },
   {
     "name": "has-flag",
     "version": "3.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "has-flag",
     "version": "4.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "hasown",
     "version": "2.0.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "hermes-compiler",
     "version": "260318099.0.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "hosted-git-info",
     "version": "7.0.2",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "html-escaper",
     "version": "2.0.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "http-errors",
     "version": "2.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "https-proxy-agent",
     "version": "7.0.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "human-signals",
     "version": "2.1.0",
-    "license": "See package"
+    "license": "Apache-2.0"
   },
   {
     "name": "ignore",
     "version": "5.3.2",
-    "license": "See package"
-  },
-  {
-    "name": "immer",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "import-local",
     "version": "3.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "imurmurhash",
     "version": "0.1.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "indent-string",
     "version": "4.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "inherits",
     "version": "2.0.4",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "invariant",
     "version": "2.2.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "is-arrayish",
     "version": "0.2.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "is-core-module",
     "version": "2.19.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "is-docker",
     "version": "2.2.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "is-extglob",
     "version": "2.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "is-fullwidth-code-point",
     "version": "3.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "is-generator-fn",
     "version": "2.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "is-glob",
     "version": "4.0.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "is-plain-obj",
     "version": "2.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "is-stream",
     "version": "2.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "is-wsl",
     "version": "2.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "isexe",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "istanbul-lib-coverage",
     "version": "3.2.2",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "istanbul-lib-instrument",
     "version": "6.0.3",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "istanbul-lib-report",
     "version": "3.0.1",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "istanbul-lib-source-maps",
     "version": "5.0.6",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "istanbul-reports",
     "version": "3.2.0",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "jackspeak",
     "version": "3.4.3",
-    "license": "See package"
+    "license": "BlueOak-1.0.0"
   },
   {
     "name": "jest-changed-files",
     "version": "30.5.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-circus",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-cli",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-config",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-diff",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-docblock",
     "version": "30.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-each",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-environment-node",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-get-type",
     "version": "29.6.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-haste-map",
     "version": "30.5.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-leak-detector",
     "version": "30.5.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-matcher-utils",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-message-util",
     "version": "30.5.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-mock",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-regex-util",
     "version": "30.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-resolve-dependencies",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-resolve",
     "version": "30.5.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-runner",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-runtime",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-snapshot",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-util",
     "version": "29.7.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-util",
     "version": "30.5.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-validate",
     "version": "29.7.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-validate",
     "version": "30.5.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-watcher",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-worker",
     "version": "29.7.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest-worker",
     "version": "30.5.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jest",
     "version": "30.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jimp-compact",
     "version": "0.16.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "js-tokens",
     "version": "4.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "js-yaml",
     "version": "3.15.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "js-yaml",
     "version": "4.3.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "jsc-safe-url",
     "version": "0.2.4",
-    "license": "See package"
+    "license": "0BSD"
   },
   {
     "name": "jsesc",
     "version": "3.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "json-parse-even-better-errors",
     "version": "2.3.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "json5",
     "version": "2.2.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "kleur",
     "version": "3.0.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "lan-network",
     "version": "0.2.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "leven",
     "version": "3.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "lightningcss-android-arm64",
-    "version": "unknown",
-    "license": "See package"
+    "version": "1.33.0",
+    "license": "MPL-2.0"
   },
   {
     "name": "lightningcss-darwin-arm64",
     "version": "1.33.0",
-    "license": "See package"
+    "license": "MPL-2.0"
   },
   {
     "name": "lightningcss-darwin-x64",
-    "version": "unknown",
-    "license": "See package"
+    "version": "1.33.0",
+    "license": "MPL-2.0"
   },
   {
     "name": "lightningcss-freebsd-x64",
-    "version": "unknown",
-    "license": "See package"
+    "version": "1.33.0",
+    "license": "MPL-2.0"
   },
   {
     "name": "lightningcss-linux-arm-gnueabihf",
-    "version": "unknown",
-    "license": "See package"
+    "version": "1.33.0",
+    "license": "MPL-2.0"
   },
   {
     "name": "lightningcss-linux-arm64-gnu",
-    "version": "unknown",
-    "license": "See package"
+    "version": "1.33.0",
+    "license": "MPL-2.0"
   },
   {
     "name": "lightningcss-linux-arm64-musl",
-    "version": "unknown",
-    "license": "See package"
+    "version": "1.33.0",
+    "license": "MPL-2.0"
   },
   {
     "name": "lightningcss-linux-x64-gnu",
-    "version": "unknown",
-    "license": "See package"
+    "version": "1.33.0",
+    "license": "MPL-2.0"
   },
   {
     "name": "lightningcss-linux-x64-musl",
-    "version": "unknown",
-    "license": "See package"
+    "version": "1.33.0",
+    "license": "MPL-2.0"
   },
   {
     "name": "lightningcss-win32-arm64-msvc",
-    "version": "unknown",
-    "license": "See package"
+    "version": "1.33.0",
+    "license": "MPL-2.0"
   },
   {
     "name": "lightningcss-win32-x64-msvc",
-    "version": "unknown",
-    "license": "See package"
+    "version": "1.33.0",
+    "license": "MPL-2.0"
   },
   {
     "name": "lightningcss",
     "version": "1.33.0",
-    "license": "See package"
+    "license": "MPL-2.0"
   },
   {
     "name": "lines-and-columns",
     "version": "1.2.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "locate-path",
     "version": "5.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "lodash.debounce",
     "version": "4.0.8",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "lodash.throttle",
     "version": "4.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "log-symbols",
     "version": "2.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "loose-envify",
     "version": "1.4.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "lru-cache",
     "version": "10.4.3",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "lru-cache",
     "version": "11.6.0",
-    "license": "See package"
+    "license": "BlueOak-1.0.0"
   },
   {
     "name": "lru-cache",
     "version": "5.1.1",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "make-dir",
     "version": "4.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "mdn-data",
     "version": "2.0.14",
-    "license": "See package"
+    "license": "CC0-1.0"
   },
   {
     "name": "memoize-one",
     "version": "5.2.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "merge-options",
     "version": "3.0.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "merge-stream",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-babel-transformer",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-babel-transformer",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-cache-key",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-cache-key",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-cache",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-cache",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-config",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-config",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-core",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-core",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-file-map",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-file-map",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-minify-terser",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-minify-terser",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-resolver",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-resolver",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-runtime",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-runtime",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-source-map",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-source-map",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-symbolicate",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-symbolicate",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-transform-plugins",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-transform-plugins",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-transform-worker",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro-transform-worker",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "metro",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "mime-db",
     "version": "1.52.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "mime-db",
     "version": "1.54.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "mime-types",
     "version": "2.1.35",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "mime-types",
     "version": "3.0.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "mime",
     "version": "1.6.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "mimic-fn",
     "version": "1.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "mimic-fn",
     "version": "2.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "min-indent",
     "version": "1.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "minimatch",
     "version": "10.2.6",
-    "license": "See package"
+    "license": "BlueOak-1.0.0"
   },
   {
     "name": "minimatch",
     "version": "9.0.9",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "minipass",
     "version": "7.1.3",
-    "license": "See package"
+    "license": "BlueOak-1.0.0"
   },
   {
     "name": "ms",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ms",
     "version": "2.1.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "multitars",
     "version": "1.0.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "nanoid",
     "version": "3.3.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "napi-postinstall",
     "version": "0.3.8",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "natural-compare",
     "version": "1.4.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "negotiator",
     "version": "0.6.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "negotiator",
     "version": "1.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "node-addon-api",
     "version": "7.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "node-forge",
     "version": "1.4.5",
-    "license": "See package"
+    "license": "(BSD-3-Clause OR GPL-2.0)"
   },
   {
     "name": "node-int64",
     "version": "0.4.0",
-    "license": "See package"
-  },
-  {
-    "name": "node-notifier",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "node-releases",
     "version": "2.0.69",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "normalize-path",
     "version": "3.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "noxcturnal",
     "version": "0.2.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "npm-package-arg",
     "version": "11.0.3",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "npm-run-path",
     "version": "4.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "nth-check",
     "version": "2.1.1",
-    "license": "See package"
+    "license": "BSD-2-Clause"
   },
   {
     "name": "nullthrows",
     "version": "1.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ob1",
     "version": "0.87.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ob1",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "on-finished",
     "version": "2.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "on-finished",
     "version": "2.4.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "on-headers",
     "version": "1.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "onetime",
     "version": "2.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "onetime",
     "version": "5.1.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "open",
     "version": "8.4.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ora",
     "version": "3.4.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "p-limit",
     "version": "2.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "p-limit",
     "version": "3.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "p-locate",
     "version": "4.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "p-try",
     "version": "2.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "package-json-from-dist",
     "version": "1.0.1",
-    "license": "See package"
+    "license": "BlueOak-1.0.0"
   },
   {
     "name": "parse-json",
     "version": "5.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "parse-png",
     "version": "2.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "parseurl",
     "version": "1.3.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "path-exists",
     "version": "4.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "path-key",
     "version": "3.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "path-parse",
     "version": "1.0.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "path-scurry",
     "version": "1.11.1",
-    "license": "See package"
+    "license": "BlueOak-1.0.0"
   },
   {
     "name": "path-scurry",
     "version": "2.0.2",
-    "license": "See package"
+    "license": "BlueOak-1.0.0"
   },
   {
     "name": "picocolors",
     "version": "1.1.1",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "picomatch",
     "version": "2.3.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "picomatch",
     "version": "4.0.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "pirates",
     "version": "4.0.7",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "pkg-dir",
     "version": "4.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "plist",
     "version": "3.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "pngjs",
     "version": "3.4.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "postcss",
     "version": "8.5.35",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "pretty-format",
     "version": "29.7.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "pretty-format",
     "version": "30.5.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "proc-log",
     "version": "4.2.0",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "progress",
     "version": "2.0.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "promise",
     "version": "8.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "prompts",
     "version": "2.4.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "pure-rand",
     "version": "7.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "range-parser",
     "version": "1.2.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-devtools-core",
     "version": "6.1.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-dom",
     "version": "19.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-fast-compare",
     "version": "3.2.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-freeze",
     "version": "1.0.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-is",
     "version": "18.3.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-is",
     "version": "19.3.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-native-confetti-cannon",
     "version": "1.5.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-native-drawer-layout",
     "version": "4.2.14",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-native-gesture-handler",
     "version": "3.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-native-is-edge-to-edge",
     "version": "1.3.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-native-reanimated",
     "version": "4.7.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-native-safe-area-context",
     "version": "5.11.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-native-screens",
     "version": "4.31.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-native-svg",
     "version": "15.16.0",
-    "license": "See package"
-  },
-  {
-    "name": "react-native-web",
-    "version": "unknown",
-    "license": "See package"
-  },
-  {
-    "name": "react-native-webview",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-native-worklets",
     "version": "0.13.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-native",
     "version": "0.88.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-reconciler",
     "version": "0.34.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-refresh",
     "version": "0.14.2",
-    "license": "See package"
-  },
-  {
-    "name": "react-server-dom-webpack",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react-test-renderer",
     "version": "19.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "react",
     "version": "19.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "redent",
     "version": "3.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "regenerate-unicode-properties",
     "version": "10.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "regenerate",
     "version": "1.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "regenerator-runtime",
     "version": "0.13.11",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "regexpu-core",
     "version": "6.6.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "regjsgen",
     "version": "0.9.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "regjsparser",
     "version": "1.0.2",
-    "license": "See package"
+    "license": "BSD-2-Clause"
   },
   {
     "name": "require-directory",
     "version": "2.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "resolve-cwd",
     "version": "3.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "resolve-from",
     "version": "5.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "resolve-workspace-root",
     "version": "2.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "resolve",
     "version": "1.22.14",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "restore-cursor",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "rtl-detect",
     "version": "1.1.2",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "safe-buffer",
     "version": "5.2.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "sandbox-cli-detector",
     "version": "0.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "sax",
     "version": "1.8.1",
-    "license": "See package"
+    "license": "BlueOak-1.0.0"
   },
   {
     "name": "scheduler",
     "version": "0.28.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "semver",
     "version": "6.3.2",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "semver",
     "version": "7.8.6",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "send",
     "version": "0.19.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "serialize-error",
     "version": "2.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "serve-static",
     "version": "1.16.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "server-only",
     "version": "0.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "setprototypeof",
     "version": "1.2.0",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "sf-symbols-typescript",
     "version": "2.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "shebang-command",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "shebang-regex",
     "version": "3.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "shell-quote",
     "version": "1.12.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "signal-exit",
     "version": "3.0.7",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "signal-exit",
     "version": "4.1.0",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "simple-plist",
     "version": "1.3.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "sisteransi",
     "version": "1.0.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "slash",
     "version": "3.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "slugify",
     "version": "1.6.9",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "source-map-js",
     "version": "1.3.0",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "source-map-support",
     "version": "0.5.21",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "source-map",
     "version": "0.5.7",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "source-map",
     "version": "0.6.1",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "sprintf-js",
     "version": "1.0.3",
-    "license": "See package"
+    "license": "BSD-3-Clause"
   },
   {
     "name": "stack-utils",
     "version": "2.0.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "stackframe",
     "version": "1.3.4",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "stacktrace-parser",
     "version": "0.1.11",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "standard-navigation",
     "version": "0.0.5",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "statuses",
     "version": "1.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "statuses",
     "version": "2.0.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "stream-buffers",
     "version": "2.2.0",
-    "license": "See package"
+    "license": "Unlicense"
   },
   {
     "name": "string-length",
     "version": "4.0.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "string-width-cjs",
     "version": "4.2.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "string-width",
     "version": "4.2.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "string-width",
     "version": "5.1.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "strip-ansi-cjs",
     "version": "6.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "strip-ansi",
     "version": "5.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "strip-ansi",
     "version": "6.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "strip-ansi",
     "version": "7.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "strip-bom",
     "version": "4.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "strip-final-newline",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "strip-indent",
     "version": "3.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "strip-json-comments",
     "version": "3.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "structured-headers",
     "version": "0.4.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "supports-color",
     "version": "5.5.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "supports-color",
     "version": "7.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "supports-color",
     "version": "8.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "supports-hyperlinks",
     "version": "2.3.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "supports-preserve-symlinks-flag",
     "version": "1.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "synckit",
     "version": "0.11.13",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "terminal-link",
     "version": "2.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "terser",
     "version": "5.51.4",
-    "license": "See package"
+    "license": "BSD-2-Clause"
   },
   {
     "name": "test-exclude",
     "version": "7.0.2",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "test-renderer",
     "version": "1.3.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "throat",
     "version": "5.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "tinyglobby",
     "version": "0.2.17",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "toidentifier",
     "version": "1.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "toqr",
     "version": "0.1.1",
-    "license": "See package"
-  },
-  {
-    "name": "ts-node",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "type-detect",
     "version": "4.0.8",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "type-fest",
     "version": "0.21.3",
-    "license": "See package"
+    "license": "(MIT OR CC0-1.0)"
   },
   {
     "name": "type-fest",
     "version": "0.7.1",
-    "license": "See package"
+    "license": "(MIT OR CC0-1.0)"
   },
   {
     "name": "typescript",
     "version": "6.0.3",
-    "license": "See package"
+    "license": "Apache-2.0"
   },
   {
     "name": "undici-types",
     "version": "8.9.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "unicode-canonical-property-names-ecmascript",
     "version": "2.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "unicode-match-property-ecmascript",
     "version": "2.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "unicode-match-property-value-ecmascript",
     "version": "2.2.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "unicode-property-aliases-ecmascript",
     "version": "2.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "unpipe",
     "version": "1.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "unrs-resolver",
     "version": "1.13.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "update-browserslist-db",
     "version": "1.4.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "use-latest-callback",
     "version": "0.2.6",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "use-sync-external-store",
     "version": "1.7.0",
-    "license": "See package"
-  },
-  {
-    "name": "utf-8-validate",
-    "version": "unknown",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "utils-merge",
     "version": "1.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "v8-to-istanbul",
     "version": "9.3.0",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "validate-npm-package-name",
     "version": "5.0.1",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "vary",
     "version": "1.1.2",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "vlq",
     "version": "1.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "warn-once",
     "version": "0.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "wcwidth",
     "version": "1.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "whatwg-fetch",
     "version": "3.6.20",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "whatwg-url-minimum",
     "version": "0.2.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "which",
     "version": "2.0.2",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "wrap-ansi-cjs",
     "version": "7.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "wrap-ansi",
     "version": "7.0.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "wrap-ansi",
     "version": "8.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "write-file-atomic",
     "version": "5.0.1",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "ws",
     "version": "7.5.15",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "ws",
     "version": "8.23.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "xcode",
     "version": "4.0.0",
-    "license": "See package"
+    "license": "Apache-2.0"
   },
   {
     "name": "xml2js",
     "version": "0.6.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "xmlbuilder",
     "version": "11.0.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "xmlbuilder",
     "version": "15.1.1",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "y18n",
     "version": "5.0.8",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "yallist",
     "version": "3.1.1",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "yargs-parser",
     "version": "21.1.1",
-    "license": "See package"
+    "license": "ISC"
   },
   {
     "name": "yargs",
     "version": "17.7.3",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "yocto-queue",
     "version": "0.1.0",
-    "license": "See package"
+    "license": "MIT"
   },
   {
     "name": "zustand",
     "version": "5.1.0",
-    "license": "See package"
+    "license": "MIT"
   }
 ];
