@@ -3,10 +3,12 @@ import { AppState, type AppStateStatus } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import * as Location from 'expo-location';
 import {
+  E2E_MODE,
   GPS_DISTANCE_INTERVAL_M,
   GPS_TIME_INTERVAL_MS,
   NO_FIX_TIMEOUT_MS,
 } from '@/constants/config';
+import { E2E_LOCATION, E2E_SPEED_MPS } from '@/constants/e2e';
 import { COPY } from '@/constants/copy';
 import type { LatLng } from '@/utils/types';
 
@@ -25,10 +27,18 @@ function mapPermission(response: Location.LocationPermissionResponse): LocationP
 }
 
 export function useLocation() {
-  const [permission, setPermission] = useState<LocationPermission>('undetermined');
-  const [servicesEnabled, setServicesEnabled] = useState<boolean | null>(null);
-  const [position, setPosition] = useState<PositionState>({ coords: null, accuracy: null, speed: null });
-  const [hasFix, setHasFix] = useState(false);
+  const [permission, setPermission] = useState<LocationPermission>(
+    E2E_MODE ? 'granted' : 'undetermined',
+  );
+  const [servicesEnabled, setServicesEnabled] = useState<boolean | null>(
+    E2E_MODE ? true : null,
+  );
+  const [position, setPosition] = useState<PositionState>(
+    E2E_MODE
+      ? { coords: E2E_LOCATION, accuracy: 8, speed: E2E_SPEED_MPS }
+      : { coords: null, accuracy: null, speed: null },
+  );
+  const [hasFix, setHasFix] = useState(E2E_MODE);
   const [noFixTimedOut, setNoFixTimedOut] = useState(false);
   const [checkingPermission, setCheckingPermission] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -54,6 +64,15 @@ export function useLocation() {
   }, [clearNoFixTimer]);
 
   const readPermission = useCallback(async () => {
+    if (E2E_MODE) {
+      setPermission('granted');
+      setServicesEnabled(true);
+      setPosition({ coords: E2E_LOCATION, accuracy: 8, speed: E2E_SPEED_MPS });
+      setHasFix(true);
+      setCheckingPermission(false);
+      setError(null);
+      return { permission: 'granted' as const, servicesEnabled: true };
+    }
     setCheckingPermission(true);
     try {
       const [response, enabled] = await Promise.all([
@@ -75,6 +94,14 @@ export function useLocation() {
   }, []);
 
   const startWatching = useCallback(async (lifecycle: number) => {
+    if (E2E_MODE) {
+      setPermission('granted');
+      setServicesEnabled(true);
+      setPosition({ coords: E2E_LOCATION, accuracy: 8, speed: E2E_SPEED_MPS });
+      setHasFix(true);
+      setError(null);
+      return;
+    }
     if (watcherRef.current || startingRef.current) return;
     startingRef.current = true;
     try {
@@ -173,6 +200,13 @@ export function useLocation() {
   }, [checkAndStart]);
 
   const requestPermission = useCallback(async () => {
+    if (E2E_MODE) {
+      setPermission('granted');
+      setServicesEnabled(true);
+      setPosition({ coords: E2E_LOCATION, accuracy: 8, speed: E2E_SPEED_MPS });
+      setHasFix(true);
+      return 'granted' as const;
+    }
     setCheckingPermission(true);
     setError(null);
     try {

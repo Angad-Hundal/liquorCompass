@@ -1,0 +1,8 @@
+appId: com.liquorcompass.app
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Parley first, matey"
+- tapOn: "Nay, take me ashore"
+- assertVisible: "The map stays rolled up"
+- assertVisible: "Please drink responsibly. Never drink and drive."

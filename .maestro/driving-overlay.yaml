@@ -1,0 +1,13 @@
+appId: com.liquorcompass.app
+env:
+  EXPO_PUBLIC_E2E: "1"
+  EXPO_PUBLIC_E2E_SPEED: "driving"
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Parley first, matey"
+- tapOn: "Aye, I be of age"
+- assertVisible: "Pull over, matey"
+- assertVisible: "I'm a passenger"
+- tapOn: "I'm a passenger"
+- assertVisible: "liquorCompass"
