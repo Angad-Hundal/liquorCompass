@@ -12,6 +12,13 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "licenses:generate": "node scripts/generate-licenses.cjs",
+    "build:apk": "eas build -p android --profile preview",
+    "build:apk:local": "eas build -p android --profile preview --local",
+    "build:android:production": "eas build -p android --profile production",
+    "build:ios:production": "eas build -p ios --profile production",
+    "submit:android": "eas submit -p android --profile production",
+    "submit:ios": "eas submit -p ios --profile production",
+    "release:check": "npm run licenses:generate && npm run lint && npm run typecheck && npm test -- --ci",
     "places:serve": "node --env-file=.env server/places.mjs"
   },
   "dependencies": {
