@@ -22,6 +22,8 @@ export const COPY = {
   dataAccuracyBody: 'Locations and hours come from Google Maps and may be out of date. Always check before you travel.',
   shareLoot: 'Share the loot',
   sailWithMaps: 'Sail there with Maps',
+  dataAccuracyDisclaimer:
+    'Locations and hours come from Google Maps and may be out of date. Always check before you travel.',
   checkHours: 'Check opening hours',
   hoursUnavailable: 'Opening hours were not listed for this store.',
   hoursFetchError: 'Could not check opening hours right now.',

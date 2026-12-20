@@ -16,6 +16,7 @@ import { ScrollCard } from '@/components/ScrollCard';
 import { SettingsRow } from '@/components/SettingsRow';
 import { APP_VERSION, PRIVACY_POLICY_URL } from '@/constants/config';
 import { COPY } from '@/constants/copy';
+import { THIRD_PARTY_LICENSES } from '@/constants/licenses';
 import {
   useSettingsStore,
   type ThemePreference,
@@ -87,6 +88,15 @@ export default function SettingsScreen() {
   const { colors } = useTheme();
   const settings = useSettingsStore();
   const [expanded, setExpanded] = useState<'responsible' | 'licenses' | null>(null);
+  const licenseSummary =
+    THIRD_PARTY_LICENSES.length > 0
+      ? [
+          COPY.settingsScreen.licensesBody,
+          ...THIRD_PARTY_LICENSES.map(
+            (item) => `${item.name} ${item.version} (${item.license})`,
+          ),
+        ].join('\n')
+      : COPY.settingsScreen.licensesBody;
 
   const toggleExpanded = (key: 'responsible' | 'licenses') => {
     setExpanded((prev) => (prev === key ? null : key));
@@ -199,7 +209,7 @@ export default function SettingsScreen() {
         />
         <SettingsRow
           label={COPY.settingsScreen.licenses}
-          subtitle={expanded === 'licenses' ? COPY.settingsScreen.licensesBody : undefined}
+          subtitle={expanded === 'licenses' ? licenseSummary : undefined}
           right={<BodyText style={{ color: colors.inkMuted }}>{expanded === 'licenses' ? '−' : '+'}</BodyText>}
           onPress={() => toggleExpanded('licenses')}
         />

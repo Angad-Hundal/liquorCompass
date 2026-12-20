@@ -11,6 +11,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "jest",
+    "licenses:generate": "node scripts/generate-licenses.cjs",
     "places:serve": "node --env-file=.env server/places.mjs"
   },
   "dependencies": {
