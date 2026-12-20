@@ -22,6 +22,8 @@ export const COPY = {
   dataAccuracyBody: 'Locations and hours come from Google Maps and may be out of date. Always check before you travel.',
   shareLoot: 'Share the loot',
   sailWithMaps: 'Sail there with Maps',
+  dataAccuracyDisclaimer:
+    'Locations and hours come from Google Maps and may be out of date. Always check before you travel.',
   checkHours: 'Check opening hours',
   hoursUnavailable: 'Opening hours were not listed for this store.',
   hoursFetchError: 'Could not check opening hours right now.',
@@ -167,5 +169,11 @@ export const COPY = {
       `${soft ? 'Ye be somewhere around here.' : "Ye've arrived!"} ${name}.`,
     treasureIllustration: 'Decorative pirate treasure map illustration',
     calibrationFigureEight: 'Figure-8 calibration motion guide',
+  },
+  driving: {
+    title: 'Pull over, matey',
+    body: "Treasure hunting and driving don't mix. The compass is paused while ye be moving fast.",
+    passengerButton: "I'm a passenger",
+    passengerNote: 'Pauses the driving warning for 10 minutes.',
   },
 } as const;

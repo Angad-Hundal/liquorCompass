@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
 import { useFocusEffect } from 'expo-router';
-import { REQUERY_AGE_MS, REQUERY_MOVE_M, REQUERY_RESUME_MS, REFRESH_COOLDOWN_MS, SEARCH_RADII_M, STATUS_TICK_MS } from '@/constants/config';
+import { E2E_MODE, REQUERY_AGE_MS, REQUERY_MOVE_M, REQUERY_RESUME_MS, REFRESH_COOLDOWN_MS, SEARCH_RADII_M, STATUS_TICK_MS } from '@/constants/config';
 import { PlacesError } from '@/services/places';
 import { searchStores } from '@/services/search';
 import { useSettingsStore } from '@/store/settings';
@@ -10,6 +10,7 @@ import { useSessionStore } from '@/store/session';
 import { pickTarget } from '@/utils/selection';
 import { haversineDistance } from '@/utils/geo';
 import type { LatLng, PlacesFailure } from '@/utils/types';
+import { E2E_LOCATION, E2E_STORE } from '@/constants/e2e';
 
 export function useNearestStore(coords: LatLng | null) {
   const includeClosed = useSettingsStore((state) => state.includeClosed);
@@ -33,6 +34,21 @@ export function useNearestStore(coords: LatLng | null) {
   const search = useCallback(async (point: LatLng) => {
     if (!active.current) return;
     if (Date.now() < blockedUntil.current) return;
+    if (E2E_MODE) {
+      const now = Date.now();
+      setSession({
+        stores: [E2E_STORE],
+        fetchState: 'ok',
+        searchRadius: SEARCH_RADII_M[0],
+        lastFetchAt: now,
+        lastFetchCenter: E2E_LOCATION,
+        requestCount: 1,
+        error: null,
+        isStale: false,
+        isOffline: false,
+      });
+      return;
+    }
     controller.current?.abort();
     queryCenter.current = point;
     if (!online.current) {

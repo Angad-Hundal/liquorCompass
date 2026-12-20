@@ -1,0 +1,15 @@
+appId: com.liquorcompass.app
+env:
+  EXPO_PUBLIC_E2E: "1"
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Parley first, matey"
+- tapOn: "Aye, I be of age"
+- assertVisible: "liquorCompass"
+- assertVisible: "Unroll the chart"
+- tapOn: "Unroll the chart"
+- assertVisible: "The Chart"
+- tapOn: "Back to compass"
+- tapOn: "Settings"
+- assertVisible: "Captain's Quarters"

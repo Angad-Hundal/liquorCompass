@@ -146,6 +146,9 @@ export default function DetailsScreen() {
         <Text maxFontSizeMultiplier={1.4} style={[styles.disclaimer, { color: colors.inkMuted }]}>
           {COPY.hoursDisclaimer}
         </Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.disclaimer, { color: colors.inkMuted }]}>
+          {COPY.dataAccuracyDisclaimer}
+        </Text>
       </ScrollCard>
 
       <View style={styles.actions}>

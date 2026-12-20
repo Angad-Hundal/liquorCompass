@@ -5,6 +5,7 @@ import * as Location from 'expo-location';
 import { useSharedValue, type SharedValue } from 'react-native-reanimated';
 import {
   CALIBRATION_ACCURACY_MAX,
+  E2E_MODE,
   HEADING_ALPHA,
   HEADING_MIN_DELTA_DEG,
   HEADING_MIN_INTERVAL_MS,
@@ -31,8 +32,8 @@ interface HeadingResult extends HeadingRefs {
 export function useHeading(): HeadingResult {
   const heading = useSharedValue(0);
   const headingUnwrapped = useSharedValue(0);
-  const [hasHeading, setHasHeading] = useState(false);
-  const [needsCalibration, setNeedsCalibration] = useState(true);
+  const [hasHeading, setHasHeading] = useState(E2E_MODE);
+  const [needsCalibration, setNeedsCalibration] = useState(!E2E_MODE);
   const [error, setError] = useState<string | null>(null);
 
   const rawHeadingRef = useRef<number | null>(null);
@@ -56,6 +57,18 @@ export function useHeading(): HeadingResult {
   }, []);
 
   const startWatching = useCallback(async (lifecycle: number) => {
+    if (E2E_MODE) {
+      rawHeadingRef.current = 0;
+      smoothedHeadingRef.current = 0;
+      accuracyRef.current = 1;
+      unwrappedRef.current = 0;
+      hasHeadingRef.current = true;
+      calibrationRef.current = false;
+      setNeedsCalibration(false);
+      setHasHeading(true);
+      setError(null);
+      return;
+    }
     if (subscriptionRef.current || startingRef.current) return;
     startingRef.current = true;
     try {

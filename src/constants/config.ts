@@ -31,7 +31,14 @@ export const COMPASS_DIAL_MAX_SIZE = 300;
 export const COMPASS_DIAL_MIN_SIZE = 220;
 export const DIRECTION_TEXT_UPDATE_MS = 500;
 export const APP_VERSION = '1.0.0';
-export const PRIVACY_POLICY_URL = '';
+export const PRIVACY_POLICY_URL =
+  process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL ??
+  'https://angad-hundal.github.io/liquorCompass/privacy-policy.html';
+export const E2E_MODE = process.env.EXPO_PUBLIC_E2E === '1';
+export const DRIVING_SPEED_MPS = 4.2;
+export const DRIVING_HOLD_MS = 5_000;
+export const DRIVING_RESUME_MS = 10_000;
+export const PASSENGER_OVERRIDE_MS = 10 * 60_000;
 export const ALIGN_ENTER_DEG = 5;
 export const ALIGN_EXIT_DEG = 8;
 export const ALIGN_HAPTIC_COOLDOWN_MS = 1_500;
@@ -40,7 +47,7 @@ export const ALIGNMENT_CHECK_MS = 100;
 export const SOUND_VOLUME = 0.5;
 export const SHAKE_THRESHOLD_G = 1.8;
 export const SHAKE_WINDOW_MS = 600;
-export const SHAKE_COOLDOWN_MS = 10_000;
+export const SHAKE_COOLDOWN_MS = 30_000;
 export const SHAKE_SAMPLE_INTERVAL_MS = 100;
 export const LOADING_SPIN_MS = 3_000;
 export const CALIBRATION_WOBBLE_DEG = 8;
