@@ -589,7 +589,17 @@ export default function CompassScreen() {
                   {target.store.name}
                 </Text>
                 <DistanceReadout distance={target.distance} units={units} />
-                <Badge kind={target.status.kind} label={target.status.label} style={styles.badge} />
+                {target.status.kind !== 'unknown' ? (
+                  <Badge
+                    kind={target.status.kind}
+                    label={
+                      target.store.businessStatus === 'CLOSED_TEMPORARILY'
+                        ? target.status.label
+                        : undefined
+                    }
+                    style={styles.badge}
+                  />
+                ) : null}
               </ScrollCard>
               <InkButton
                 title={isArrived ? COPY.openChartArrived : COPY.openChart}
