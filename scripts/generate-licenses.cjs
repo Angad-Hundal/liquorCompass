@@ -1,35 +1,30 @@
-const { execFileSync } = require('node:child_process');
-const { mkdirSync, writeFileSync } = require('node:fs');
+const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const { resolve } = require('node:path');
 
 const root = resolve(__dirname, '..');
 const output = resolve(root, 'src/constants/licenses.ts');
-
-let tree;
-try {
-  tree = JSON.parse(execFileSync('npm', ['ls', '--json', '--all', '--omit=dev'], { cwd: root }).toString());
-} catch (error) {
-  const stdout = error && error.stdout ? error.stdout.toString() : '';
-  tree = stdout ? JSON.parse(stdout) : { dependencies: {} };
-}
+const lockfile = JSON.parse(readFileSync(resolve(root, 'package-lock.json'), 'utf8'));
 
 const licenses = new Map();
 
-function visit(dependencies = {}) {
-  for (const [name, dependency] of Object.entries(dependencies)) {
-    const version = dependency.version ? String(dependency.version).replace(/^v/, '') : 'unknown';
-    const license = dependency.license || 'See package';
-    const key = `${name}@${version}`;
-    licenses.set(key, { name, version, license });
-    visit(dependency.dependencies);
-  }
+// The lockfile includes optional packages for every platform, unlike npm ls on a single runner.
+for (const [packagePath, dependency] of Object.entries(lockfile.packages ?? {})) {
+  if (!packagePath.includes('node_modules/') || dependency.dev === true) continue;
+
+  const packageName = packagePath.slice(packagePath.lastIndexOf('node_modules/') + 13);
+  const version = dependency.version
+    ? String(dependency.version).replace(/^v/, '')
+    : 'unknown';
+  const license = dependency.license || 'See package';
+  const key = `${packageName}@${version}`;
+  licenses.set(key, { name: packageName, version, license });
 }
 
-visit(tree.dependencies);
-
-const entries = [...licenses.values()].sort((a, b) =>
-  `${a.name}@${a.version}`.localeCompare(`${b.name}@${b.version}`),
-);
+const entries = [...licenses.values()].sort((a, b) => {
+  const left = `${a.name}@${a.version}`;
+  const right = `${b.name}@${b.version}`;
+  return left < right ? -1 : left > right ? 1 : 0;
+});
 
 mkdirSync(resolve(root, 'src/constants'), { recursive: true });
 writeFileSync(

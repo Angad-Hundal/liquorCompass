@@ -15,3 +15,5 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test -- --ci
+      - run: npm run licenses:generate
+      - run: git diff --exit-code -- src/constants/licenses.ts
